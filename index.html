@@ -1,0 +1,1773 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>人体日報｜筑紫野・施行記録と提出確認</title>
+<style>
+:root{--ink:#182929;--muted:#536765;--brand:#155f57;--brand-dark:#10463f;--light:#e6f3ee;--bg:#f0f4f2;--surface:#fff;--line:#dce5e0;--nav:#102d2a;--nav-text:#bdd3ce;--blue:#285c83;--blue-light:#eaf2f9;--amber:#7c5008;--amber-light:#fff3da;--red:#9b3e32;--red-light:#fbeeea;--radius:16px;--shadow:0 2px 7px #15362e09}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;font-size:15px;line-height:1.6}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #398cde;outline-offset:3px}
+button,input,select,textarea{border-radius:9px}
+a{color:var(--brand)}
+p,h1,h2,h3,h4,dl,dd{margin:0}
+h1{font-size:clamp(29px,4vw,40px);line-height:1.24;letter-spacing:-.045em}
+h2{font-size:21px;letter-spacing:-.025em;line-height:1.4}
+h3{font-size:17px;line-height:1.4}
+small,.small{font-size:13px}
+.muted{color:var(--muted)}
+.icon{width:20px;height:20px;flex:none;vertical-align:middle}
+.icon.sm{width:16px;height:16px}
+.shell{min-height:100vh;display:grid;grid-template-columns:226px minmax(0,1fr)}
+.sidebar{height:100vh;position:sticky;top:0;background:var(--nav);color:white;display:flex;flex-direction:column;padding:30px 18px 20px;gap:31px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 7px}
+.brand-icon{width:40px;height:40px;background:#d0eee0;color:#144f46;border-radius:11px;display:grid;place-items:center;flex:none}
+.brand strong{display:block;font-size:18px;line-height:1.18;letter-spacing:.025em}
+.brand small{font-size:11px;line-height:1.4;color:var(--nav-text)}
+.side-nav,.side-bottom{display:grid;gap:6px}
+.side-bottom{margin-top:auto}
+.nav-button{min-height:47px;width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:var(--nav-text);padding:8px 11px;text-align:left;font-weight:650}
+.nav-button:hover{background:#ffffff0c;color:white}
+.nav-button.active{background:#254941;color:#fff}
+.nav-button.active .icon{color:#a8e5ce}
+.nav-label{white-space:nowrap}
+.side-footer{border-top:1px solid #ffffff20;padding:16px 10px 0;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--nav-text)}
+.demo-dot{width:7px;height:7px;border-radius:50%;background:#abdfc1;flex:none}
+.topbar{min-height:67px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(18px,3.5vw,50px)}
+.topbar-title,.topbar-actions{display:flex;align-items:center;gap:10px}
+.topbar-title{font-weight:750;color:#3a5350}
+.topbar-title .icon{color:#5d7e76}
+.topbar-actions .btn{min-height:40px}
+.mobile-brand,.mobile-nav{display:none}
+main{max-width:1500px;margin:auto;padding:32px clamp(20px,3.5vw,50px) 54px}
+.page-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 25px}
+.page-heading p{margin-top:7px}
+.date-line{display:flex;align-items:center;gap:8px;font-weight:700;color:#4f6f66;font-size:13px;margin-bottom:7px}
+.mono,.time-input{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 13px;border:1px solid var(--line);background:white;font-weight:730;text-decoration:none;line-height:1.35;white-space:nowrap}
+.btn:hover:not(:disabled){background:#f1f7f4;border-color:#aac5b9}
+.btn.primary{color:white;background:var(--brand);border-color:var(--brand)}
+.btn.primary:hover:not(:disabled){background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.soft{color:var(--brand);background:var(--light);border-color:#d3e7dd}
+.btn.soft:hover:not(:disabled){background:#dcefe6}
+.btn.danger{color:var(--red);background:var(--red-light);border-color:#edc8bd}
+.btn.quiet{background:transparent;border-color:transparent;color:var(--brand)}
+.btn.quiet:hover:not(:disabled){background:var(--light);border-color:transparent}
+.btn.tiny{min-height:39px;padding:7px 10px;font-size:13px}
+.btn.full{width:100%}
+.btn:disabled{background:#eef2f0;color:#667771;border-color:#e2e9e4}
+.btn.icon-only{width:44px;padding:0}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:100px;padding:4px 9px;background:#edf1ef;color:#4c625b;font-size:12px;font-weight:750;line-height:1.25;white-space:nowrap}
+.badge.dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge.green{color:var(--brand-dark);background:var(--light)}
+.badge.amber{color:var(--amber);background:var(--amber-light)}
+.badge.blue{color:var(--blue);background:var(--blue-light)}
+.badge.red{color:var(--red);background:var(--red-light)}
+.summary-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:29px}
+.metric{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:13px;background:var(--surface);min-height:85px;padding:12px 15px;box-shadow:var(--shadow)}
+.metric-box{display:grid;place-items:center;width:41px;height:41px;border-radius:11px;background:var(--light);color:var(--brand);flex:none}
+.metric:nth-child(2) .metric-box{background:var(--blue-light);color:var(--blue)}
+.metric:nth-child(3) .metric-box{background:var(--amber-light);color:var(--amber)}
+.metric strong{display:inline-block;font-size:27px;line-height:1.05;font-weight:800;letter-spacing:-.06em}
+.metric small{color:var(--muted);line-height:1.2;display:block;font-weight:650;margin-bottom:2px}
+.metric .unit{margin-left:3px;color:var(--muted);font-weight:650;font-size:11px}
+.dashboard,.review-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,29%);gap:20px;align-items:start}
+.stack{display:grid;gap:14px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.section-title p{margin-top:3px}
+.panel,.case-card,.setup,.empty,.success{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel{padding:18px}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}
+.case-card{overflow:hidden}
+.case-top{display:grid;grid-template-columns:126px minmax(0,1fr);padding:16px 17px 14px;gap:17px}
+.case-time{border-right:1px solid var(--line);padding-right:10px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.case-time strong{font-size:31px;font-weight:780;line-height:1.18;letter-spacing:-.065em}
+.case-time small{line-height:1.6}
+.case-head{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.case-head h3{font-size:21px;letter-spacing:-.035em}
+.tag-list,.cluster{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.case-states{display:flex;justify-content:flex-end;gap:5px;flex-wrap:wrap}
+.case-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:6px 0 8px;color:var(--muted);font-size:13px}
+.case-meta span,.inline{display:inline-flex;align-items:center;gap:6px}
+.case-meta .icon{color:#5d8176}
+.case-address{margin:-3px 0 8px}
+.tag{font-size:12px;line-height:1.4;padding:4px 8px;background:#eef4f1;color:#3e6157;border-radius:6px;font-weight:670}
+.case-ops{min-height:63px;border-top:1px solid #e7ece9;display:flex;justify-content:space-between;align-items:center;gap:7px;padding:9px 13px;background:#fcfdfc;flex-wrap:wrap}
+.case-ops .cluster{gap:5px}
+.op-time{font-size:11px;font-weight:700;color:var(--muted);margin-left:1px}
+.setup{padding:18px;background:#fafffc;border-color:#c9e1d6}
+.setup .panel-title{margin-bottom:14px}
+.setup-tag{color:var(--brand);font-weight:800;font-size:13px}
+.field{min-width:0;display:grid;gap:5px;align-content:start}
+.field>label,.field-label,.form legend{font-size:13px;color:#415b54;font-weight:750}
+.field input:not([type=radio]):not([type=checkbox]),.field select,.field textarea,.search input{padding:8px 10px;min-height:43px;width:100%;border:1px solid #cbdad2;background:#fff}
+.field textarea{min-height:76px;resize:vertical}
+.field input:disabled,.field select:disabled,.field textarea:disabled{background:#f2f5f3;color:#56675f}
+.field input::placeholder,.field textarea::placeholder,.search input::placeholder{color:#65766d}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.span{grid-column:1/-1}
+.people{display:flex;flex-wrap:wrap;gap:6px}
+.check-chip{position:relative;display:inline-flex;align-items:center;min-height:43px;gap:6px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:white;font-size:13px;font-weight:700;cursor:pointer}
+.check-chip:has(input:checked){background:var(--light);border-color:#afd3c1;color:var(--brand-dark)}
+input[type=checkbox],input[type=radio]{accent-color:var(--brand);width:16px;height:16px;margin:0;flex:none}
+.setup .btn.full{margin-top:15px}
+.setup-note{margin-top:12px}
+.crew-list{display:grid;gap:9px}
+.crew{display:flex;gap:8px;align-items:center;font-weight:700}
+.avatar{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#e5f0eb;color:#245f53;flex:none;font-size:12px;font-weight:800}
+.progress{height:8px;margin:12px 0;border-radius:10px;background:#e6eeea;overflow:hidden}
+.progress>span{display:block;height:100%;background:#3d8b73;border-radius:10px}
+.checklist{list-style:none;padding:0;margin:0 0 13px;display:grid;gap:8px;font-size:13px;color:#415b54}
+.checklist li{display:flex;align-items:center;gap:8px}
+.checklist li .icon{color:var(--brand)}
+.notice{padding:10px 13px;border-radius:10px;background:#edf5f1;color:#415f55;font-size:13px;line-height:1.55}
+.notice.alert{color:var(--red);background:var(--red-light)}
+.notice.info{color:var(--blue);background:var(--blue-light)}
+.empty,.success{padding:32px;text-align:center}
+.empty h2,.success h1{margin:6px 0 8px}
+.success{max-width:650px;margin:30px auto;padding:40px 26px}
+.success-mark{width:60px;height:60px;background:var(--light);color:var(--brand);display:grid;place-items:center;border-radius:18px;margin:0 auto 14px}
+.success-mark .icon{width:30px;height:30px}
+.success .cluster{justify-content:center;margin-top:20px}
+.back{margin-bottom:9px;padding-left:0;color:var(--brand);min-height:39px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-4px 0 18px;overflow:auto}
+.tab{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-bottom:3px solid transparent;min-height:48px;background:transparent;color:var(--muted);padding:9px 13px;border-radius:0;font-weight:730;white-space:nowrap}
+.tab:hover{background:#ffffff80;color:var(--brand)}
+.tab[aria-selected=true]{border-bottom-color:var(--brand);color:var(--brand-dark)}
+.detail-grid,.report-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,1fr);gap:16px;align-items:start}
+.detail-grid .panel,.report-grid .panel,.report-grid .setup{min-width:0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
+.facts div{border-bottom:1px solid #e9efeb;padding:9px 0;overflow-wrap:anywhere}
+.facts dt{color:#587169;font-size:12px;font-weight:720}
+.facts dd{font-weight:730}
+.order-sheet{background:#fdfbf5;border:1px solid #e9e2ce;padding:16px;border-radius:11px;line-height:1.5}
+.order-sheet h3{margin-bottom:8px}
+.order-sheet .facts div{border-color:#eee6d4}
+.form{display:grid;gap:14px}
+.form fieldset{min-width:0;border:0;padding:0;margin:0}
+.form legend{margin-bottom:6px;padding:0}
+.role-row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:7px 0}
+.role-row .check-chip{min-width:44px;padding-inline:7px}
+.report-toolbar{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.sticky-actions{position:sticky;bottom:12px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fffffffa;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:17px;box-shadow:0 5px 20px #1a40311a}
+.sticky-actions .cluster{justify-content:flex-end}
+details.extra{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+details.extra summary{cursor:pointer;padding:7px 0;font-weight:730;color:var(--brand)}
+details.extra .fields{padding:6px 0}
+.canvas-frame{background:#f7faf8;border:1px solid var(--line);border-radius:11px;overscroll-behavior:contain;margin-top:10px}
+canvas{display:block;width:100%;height:285px;touch-action:none;cursor:crosshair;border-radius:11px}
+.canvas-controls{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}
+.canvas-controls .btn[aria-pressed=true]{color:var(--brand-dark);border-color:#a1cbba;background:var(--light)}
+.survey-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:9px 0}
+.review-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.review-checks{margin:12px 0;display:flex;flex-wrap:wrap;gap:6px}
+.review-footer{border-top:1px solid var(--line);padding-top:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rail-sticky{position:sticky;top:16px}
+.search{display:grid;grid-template-columns:minmax(0,2fr) minmax(140px,1fr) auto;gap:9px;align-items:end}
+.history-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px}
+.history-row h3{margin:2px 0}
+.doc-skin{border:1px solid var(--line);background:white;padding:20px;border-radius:9px}
+.doc-top{display:flex;justify-content:space-between;align-items:start;gap:10px;border-bottom:2px solid #457165;padding-bottom:11px;margin-bottom:10px}
+.doc-top h2{font-size:24px}
+.doc-skin h3{margin-top:16px}
+.source-list{padding-left:20px;margin:8px 0 0}
+.source-list li+li{margin-top:10px}
+dialog{width:min(94vw,500px);max-height:88vh;padding:0;border:1px solid var(--line);border-radius:17px;background:var(--surface);color:var(--ink);box-shadow:0 16px 60px #071a1742}
+dialog::backdrop{background:#0d242db0}
+.dialog-content{padding:20px}
+.dialog-head{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:10px}
+.dialog-content p{margin:0 0 12px}
+.dialog-actions{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;margin-top:16px}
+.toast{position:fixed;bottom:22px;right:24px;max-width:min(375px,calc(100% - 36px));padding:11px 15px;border-radius:10px;background:#163a31;color:white;z-index:8;box-shadow:0 5px 19px #112c2555;font-weight:670;font-size:14px;pointer-events:none}
+body:has(.sticky-actions) .toast{bottom:85px}
+.toast[hidden]{display:none}
+.skip{position:fixed;top:-100px;left:12px;background:white;padding:8px;z-index:20}
+.skip:focus{top:8px}
+.print-only{display:none}
+@media(max-width:1160px){.shell{grid-template-columns:177px minmax(0,1fr)}.sidebar{padding-inline:11px}.dashboard,.review-grid{gap:13px}.case-top{grid-template-columns:104px minmax(0,1fr);gap:12px;padding-inline:13px}.case-time strong{font-size:27px}.case-head{flex-wrap:wrap}.case-states{justify-content:flex-start}.case-ops{padding-inline:10px}}
+@media(max-width:960px){.shell{grid-template-columns:70px minmax(0,1fr)}.brand{justify-content:center;padding:0}.brand span:nth-child(2),.nav-label,.nav-count,.side-footer{display:none}.nav-button{justify-content:center;padding:0}.sidebar{padding:20px 10px}.topbar{min-height:57px}.dashboard,.review-grid{grid-template-columns:minmax(0,1fr) minmax(220px,31%)}}
+@media(max-width:730px){.shell{display:block}.sidebar{display:none}.topbar{padding:7px 14px}.topbar-title{display:none}.mobile-brand{display:flex;align-items:center;gap:7px;font-weight:800;font-size:16px}.mobile-brand .brand-icon{width:31px;height:31px;border-radius:8px}.mobile-brand .icon{width:18px;height:18px}.topbar-actions .top-date{display:none}.topbar-actions .btn{min-height:38px;font-size:12px}.mobile-nav{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:4px 7px max(4px,env(safe-area-inset-bottom));background:var(--nav);color:#fff}.mobile-nav .nav-button{justify-content:center;flex-direction:column;gap:1px;font-size:11px;min-height:49px}.mobile-nav .nav-label{display:inline}.mobile-nav .icon{width:17px;height:17px}main{padding:22px 14px 82px}.dashboard,.review-grid,.detail-grid,.report-grid{grid-template-columns:minmax(0,1fr)}.dashboard .shift-rail.pre-shift{grid-row:1}.rail-sticky{position:static}.page-heading{margin-bottom:15px}.summary-strip{margin-bottom:19px;gap:6px}.metric{padding:7px;gap:6px;min-height:58px}.metric-box{width:25px;height:28px;border-radius:7px}.metric-box .icon{width:15px;height:15px}.metric strong{font-size:21px}.metric small{font-size:11px}.metric .unit{font-size:10px}.case-top{grid-template-columns:79px 1fr;gap:11px}.case-time strong{font-size:24px}.case-head h3{font-size:19px}.case-meta{gap:4px 8px}.case-ops{gap:6px}.case-ops .btn{font-size:12px;padding-inline:7px;min-height:41px}.case-ops .btn .icon{width:15px;height:15px}.sticky-actions{bottom:62px}.sticky-actions .btn{white-space:normal}.toast{bottom:65px;right:12px}.search{grid-template-columns:minmax(0,1fr) auto}.search .query{grid-column:1/-1}.panel,.setup{padding:14px}.doc-skin{padding:13px}}
+@media(max-width:390px){.metric-box{display:none}.metric{padding-inline:8px}.case-states .badge{font-size:11px}.role-row{align-items:flex-start;flex-direction:column}.page-heading .small{font-size:12px}.sticky-actions>.muted{display:none}.sticky-actions{justify-content:flex-end}.section-title h2{font-size:18px}.survey-row{grid-template-columns:minmax(0,1fr);gap:4px}.fields{gap:9px}}
+@media(max-width:730px){body:has(.sticky-actions) .toast{bottom:130px}.dashboard .shift-rail.pre-shift{display:contents}.dashboard .shift-rail.pre-shift>.setup{grid-row:1}.mobile-nav .nav-label{white-space:normal}}
+/* Field work and review */
+.shell>div,.stack,.left-form,.draw-column,.workspace,.review-grid>*{min-width:0}
+.shell>div{overflow-wrap:anywhere}
+.nav-button{font-size:14px}
+.case-hint{font-size:13px;margin-top:9px;color:var(--brand-dark);font-weight:700}
+.case-ops{padding:10px 15px}
+.case-ops .btn{min-height:44px}
+.todo{display:flex;width:100%;text-align:left;align-items:center;justify-content:space-between;gap:9px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 1px;line-height:1.5}
+.todo strong,.todo .small{display:block}
+.todo .small{color:var(--muted);white-space:normal;margin-top:2px}
+.todo .icon{color:var(--brand)}
+.name-unit{display:inline-block;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.compare .team-size{display:block;font-weight:700;margin-bottom:2px}
+.todo:hover{background:var(--light)}
+.todo+.btn,.panel>.btn.full+.btn.full{margin-top:12px}
+.writing main{padding-top:0}
+.writing .topbar{display:none}
+.report-head{position:sticky;top:0;z-index:4;background:var(--bg);padding-top:12px;margin-bottom:14px}
+.report-identity{display:flex;align-items:center;gap:12px}
+.report-identity h1{display:flex;gap:12px;align-items:center;font-size:18px;font-weight:700;color:var(--muted);letter-spacing:0}
+.report-identity h1 strong{font-size:24px;color:var(--ink)}
+.report-identity p{font-size:13px;color:#385950;font-weight:650}
+.report-status{margin-left:auto}
+.jump-links{display:flex;gap:6px}
+@media(max-width:940px){.jump-links{display:none}}
+.report-head .tabs{margin:7px 0 0}
+.report-head .tab{min-height:43px}
+.report-head .tab[aria-selected=true]{background:#fff;border-radius:9px 9px 0 0}
+.workspace{grid-template-columns:minmax(0,1.2fr) minmax(315px,1fr);gap:15px}
+.workspace .form{gap:12px}
+.workspace .left-form{align-self:start}
+.workspace .check-chip{min-height:44px}
+.order-band{background:var(--blue-light);color:#254f70;display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;padding:9px 11px;border-radius:9px;font-size:14px}
+.order-band>span{font-weight:700;font-size:12px}
+.order-band small:last-child{margin-left:auto}
+.clock-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end}
+.clock-fields input{min-width:0;font-variant-numeric:tabular-nums}
+.duration{display:grid;color:#3c635a;align-items:center;min-width:60px}
+.duration strong{display:grid;align-items:center;min-height:43px}
+#clock-feedback:empty,#report-issues:empty{display:none}
+.decision{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.decision .btn{min-height:47px}
+.decision-btn[aria-pressed=true],.decision-btn[aria-pressed=true]:hover:not(:disabled){background:var(--brand);color:white;border-color:var(--brand)}
+.decision-btn:disabled:not([aria-pressed=true]){display:none}
+.phrases{display:flex;gap:6px;flex-wrap:wrap}
+.phrases .btn{min-height:41px;white-space:normal;text-align:left}
+.draw-column{position:sticky;top:128px;display:grid;gap:12px}
+.writing .sticky-actions{bottom:5px}
+.writing .pad-panel:not(.expanded) p{font-size:12px}
+.writing .sticky-actions .cluster{flex-wrap:nowrap}
+.writing .sticky-actions .cluster .btn{flex-shrink:0}
+@media(min-width:731px) and (max-height:705px){
+  .draw-column{max-height:calc(100dvh - 204px);overflow:auto}
+}
+@media(max-width:730px){
+  .writing .sticky-actions{bottom:calc(60px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){
+  .report-identity .btn:last-child{padding-inline:6px}
+  .report-identity .btn:last-child .icon{display:none}
+  .decision .btn{font-size:12px;padding:5px}
+  .clock-fields .duration{display:none}
+  .clock-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.delivery-status{margin-bottom:8px}
+.delivery-check summary{font-weight:700;color:var(--brand);cursor:pointer;padding:5px 0;line-height:1.6}
+.pad-panel{padding:14px;min-width:0}
+.pad-panel .panel-title{margin:0 0 9px}
+.pad-panel .canvas-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+.pad-panel .canvas-controls .btn{min-width:0;white-space:normal;min-height:43px;padding:6px;font-size:13px}
+.pad-panel .canvas-controls .btn[aria-pressed=true]{background:#d9eee5;color:var(--brand-dark);border:1px solid #6da790}
+.pad-panel .canvas-controls.last-tools{display:flex;justify-content:space-between;margin-top:6px}
+.pad-panel .canvas-frame{margin:10px 0;display:grid;place-items:center;min-height:0;overflow:hidden;background:#f3f7f5}
+.pad-panel canvas{height:clamp(217px,calc(100dvh - 530px),440px);max-width:100%;width:auto;aspect-ratio:4/5;border-radius:0;background:#fff}
+.pad-panel .memo-frame canvas{aspect-ratio:3/2;width:100%;height:auto}
+.pad-panel .tools .btn:nth-child(2)[aria-pressed=true]{background:var(--red-light);color:var(--red);border-color:#cf8c7e}
+body:has(.expanded){overflow:hidden}
+.pad-panel.expanded{position:fixed;inset:0;z-index:15;border-radius:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto auto;padding:12px max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom));height:100vh;height:100dvh}
+.pad-panel.expanded .canvas-frame{container-type:size}
+.pad-panel.expanded canvas{width:min(100cqw,80cqh);height:min(125cqw,100cqh)}
+.pad-panel.expanded .memo-frame canvas{width:min(100cqw,150cqh);height:min(66.667cqw,100cqh)}
+.pad-panel.expanded .canvas-controls.tools{grid-template-columns:repeat(6,minmax(0,1fr))}
+.pad-panel.expanded .canvas-controls .btn{font-size:15px}
+.pad-panel.expanded .last-tools{align-items:center}
+.pad-panel.expanded .last-tools .btn{padding:6px 18px}
+.report-grid [id]{scroll-margin-top:138px;scroll-margin-bottom:100px}
+.report-grid .highlight-field{outline:3px solid #b36918;outline-offset:4px;border-radius:8px}
+#report-issues{display:grid;gap:8px}
+.precaution{background:var(--amber-light);color:var(--amber)}
+.issue-link,.issue-link:hover:not(:disabled){display:flex;justify-content:flex-start;text-align:left;width:100%;font-size:13px;gap:7px;margin-top:5px;padding:6px 3px;white-space:normal;background:transparent;color:inherit;border:0;border-top:1px solid #a35a392a;border-radius:0;min-height:40px}
+.issue-link .icon{width:16px;height:16px}
+.issue-link:hover:not(:disabled){text-decoration:underline}
+.review-item{display:grid;gap:12px}
+.review-item .review-row,.review-item .review-checks{margin:0}
+.actual-clock,.review-label,.compare-title{display:flex;align-items:center;gap:8px}
+.review-label,.compare-title{justify-content:space-between}
+.review-label span{font-size:13px;color:var(--muted)}
+.actual-clock{background:#f2f6f4;color:var(--brand-dark);font-size:14px;border-radius:8px;padding:9px 12px;flex-wrap:wrap}
+.actual-clock strong{font-size:17px;font-variant-numeric:tabular-nums}
+.compare-title{margin:3px 0 9px}
+.compare table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:13px;overflow-wrap:anywhere}
+.compare th,.compare td{padding:8px 7px;text-align:left;border-bottom:1px solid var(--line)}
+.compare thead th{color:var(--muted);background:#f1f5f3;font-size:12px}
+.compare th:first-child{width:24%}
+.compare th:last-child,.compare td:last-child{width:64px;text-align:right}
+.compare .removed{background:#fff2ee}
+.compare .revised{background:#fff8ea}
+.change-note{white-space:pre-line;padding:8px;background:#f6f8f7}
+.delivery-check{border-block:1px solid var(--line);padding:6px 0}
+.delivery-check .doc-skin{margin:7px 0}
+.role-stamp{border-left:1px solid #b7cdc3;padding-left:7px;margin-left:2px;color:var(--brand)}
+.review-checks .check-chip{min-height:46px}
+dialog:has(.compare){width:min(95vw,630px)}
+.dialog-content{overflow-wrap:anywhere}
+.dialog-content .delivery-check,.dialog-content .notice{margin:12px 0}
+.dialog-content .dialog-actions{position:sticky;bottom:0;background:white;padding:9px 0}
+.rail-sticky .btn.full,.panel .btn.full{white-space:normal}
+@media(min-width:731px) and (max-width:1200px){
+  .shell{grid-template-columns:80px minmax(0,1fr)}
+  .sidebar{padding:18px 7px}
+  .brand{padding:0;justify-content:center}
+  .brand span:nth-child(2),.side-footer{display:none}
+  .nav-button{flex-direction:column;gap:4px;font-size:11px;padding:9px 4px;text-align:center;justify-content:center}
+  .nav-label{display:inline;white-space:normal}
+  .shell main{padding-left:18px;padding-right:18px}
+  .workspace{grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:12px}
+  .workspace .panel{padding:13px}
+  .dashboard,.review-grid{grid-template-columns:minmax(0,1fr) minmax(215px,30%)}
+}
+@media(min-width:731px) and (max-width:880px){
+  .workspace{grid-template-columns:minmax(0,1fr) minmax(265px,.84fr)}
+  .workspace .clock-fields{grid-template-columns:1fr 1fr}
+  .clock-fields .duration{display:none}
+  .workspace .role-row{flex-wrap:wrap}
+  .workspace .decision-btn{font-size:13px;padding:6px}
+  .workspace .tools .btn{font-size:12px}
+  .workspace .form h2,.pad-panel h2{font-size:18px}
+  .workspace .order-band{gap:5px 8px}
+  .case-ops .btn{font-size:13px}
+  .case-ops .cluster{flex-wrap:wrap}
+  .review-grid{grid-template-columns:minmax(0,1fr) 210px}
+}
+@media(max-width:730px){
+  .report-head{padding-top:8px;margin-bottom:10px}
+  .report-identity{gap:8px}
+  .report-identity h1{gap:6px;font-size:13px}
+  .report-identity h1 strong{font-size:19px}
+  .report-identity p{font-size:12px}
+  .report-status{display:none}
+  .report-identity .btn:last-child{margin-left:auto}
+  .report-head .tab{padding:6px;font-size:12px;flex:auto}
+  .report-head .tab .icon{display:none}
+  .report-head .tabs{gap:2px}
+  .workspace{grid-template-columns:minmax(0,1fr);gap:12px}
+  .workspace .left-form{display:contents}
+  .draw-column{position:static;grid-row:2}
+  .pad-panel canvas{height:340px}
+  .clock-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:7px}
+  .duration{min-width:46px}
+  .duration small{font-size:11px}
+  .case-ops{padding:9px}
+  .case-ops>.btn{flex:1;white-space:nowrap;min-height:44px}
+  .case-ops .cluster{flex-wrap:wrap}
+  .sticky-actions .btn{font-size:13px}
+  .sticky-actions>.muted{display:none}
+  .sticky-actions{justify-content:flex-end}
+  .pad-panel.expanded .canvas-controls.tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pad-panel.expanded .canvas-controls .btn{min-height:41px;font-size:12px}
+  .compare th,.compare td{padding:7px 3px;font-size:12px}
+  .compare th:last-child,.compare td:last-child{width:50px}
+  .compare .badge{font-size:11px;padding:5px 7px}
+  .review-checks .check-chip{padding-inline:8px}
+  .dialog-actions .btn{white-space:normal}
+  .dialog-content{padding:15px}
+  .panel-title h2,.report-toolbar h2{font-size:18px}
+  .issue-link{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:540px){
+  .pad-panel.expanded{grid-template-columns:1fr 190px;grid-template-rows:auto auto minmax(0,1fr) auto}
+  .pad-panel.expanded .canvas-frame{grid-column:1;grid-row:1/5;margin:0 10px 0 0}
+  .pad-panel.expanded .tools{grid-template-columns:repeat(2,1fr)!important;align-self:center}
+  .pad-panel.expanded p,.pad-panel.expanded h2{display:none}
+  .pad-panel.expanded .panel-title{justify-content:end}
+  .pad-panel.expanded .canvas-controls .btn{min-height:32px;font-size:11px;padding:5px}
+}
+@media print{body:has(.print-target) .shell,body:has(.print-target) dialog,.toast{display:none!important}.print-only.print-target{display:block}.print-target .doc-skin{border:0;padding:0}.doc-top .badge{border:1px solid #808080}@page{margin:19mm}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<div id="app"></div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="print" class="print-only"></div>
+<noscript>このモックアップを開くには、ブラウザーの JavaScript が必要です。</noscript>
+<script>
+const icons = {
+  expand:'<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>',
+  clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="m8 14 2 2 5-5"/>',
+  today:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h3m3 0h2"/>',
+  list:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h2m3 0h3M8 12h2m3 0h3M8 16h8"/>',
+  history:'<path d="M3 12a9 9 0 1 1 3 6.7M3 5v7h7m2-5v5l3 2"/>',
+  book:'<path d="M3 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H3zm18 0h-6a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h5z"/>',
+  refresh:'<path d="M20 7a8 8 0 0 0-13-2L4 8m0-5v5h5m-5 9a8 8 0 0 0 13 2l3-3m0 5v-5h-5"/>',
+  truck:'<path d="M3 5h11v12H3zM14 9h4l3 4v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  check:'<path d="m5 12 4 4L19 6"/>',
+  circle:'<circle cx="12" cy="12" r="8"/>',
+  arrow:'<path d="M5 12h14m-5-5 5 5-5 5"/>',
+  back:'<path d="M19 12H5m5-5-5 5 5 5"/>',
+  pin:'<path d="M20 10c0 6-8 11-8 11s-8-5-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  building:'<path d="M3 21h18M6 21V4h9v17m0-11h3v11M9 8h3m-3 4h3m-3 4h3"/>',
+  play:'<path d="m8 5 12 7-12 7z"/>',
+  pause:'<path d="M8 5v14m8-14v14" stroke-width="3"/>',
+  stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
+  pen:'<path d="m4 16 11-11 4 4L8 20H4zm9-9 4 4m-9 9h12"/>',
+  people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m5 9v-2a5 5 0 0 0-4-5"/>',
+  send:'<path d="m3 10 18-7-7 18-3-8zm8 3 9-9"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+  search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
+  print:'<path d="M7 8V3h10v5M6 17H3v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6h-3"/><path d="M7 14h10v7H7zm10-3h1"/>',
+  note:'<path d="M15 3H5v18h14V7zm0 0v5h4M8 12h8m-8 4h6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  edit:'<path d="M4 20h4L20 8l-4-4L4 16zm9-13 4 4"/>',
+  undo:'<path d="M4 11h11a5 5 0 0 1 0 10m-6-5-5-5 5-5"/>',
+  more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
+};
+const icon = (name, size='') => `<svg class="icon ${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || ''}</svg>`;
+const esc = (value='') => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const badge = (label, tone='', dot=false) => `<span class="badge ${tone} ${dot?'dot':''}">${esc(label)}</span>`;
+function button(action, label, options={}) {
+  const {look='', glyph='', id='', value='', off=false, title='', iconOnly=false, pressed} = options;
+  return `<button type="button" class="btn ${look} ${iconOnly?'icon-only':''}" data-action="${action}" data-id="${esc(id)}" data-value="${esc(value)}" ${off?'disabled':''} ${title?`title="${esc(title)}"`:''} ${iconOnly?`aria-label="${esc(label)}"`:''} ${pressed===undefined?'':`aria-pressed="${pressed}"`}>${glyph?icon(glyph):''}${iconOnly?'':esc(label)}</button>`;
+}
+const dateLabel = '2026年3月20日（金）';
+const demoDate = '2026-03-20';
+const crews = {
+  a:{name:'田中 美咲', office:'筑紫野'}, b:{name:'佐藤 里奈', office:'筑紫野'},
+  c:{name:'山本 翔太', office:'久留米'}, d:{name:'中村 奈緒', office:'久留米'}
+};
+const menus = ['湯灌','化粧','るい痩','ご納棺','エバーキープ','エコキープ','アロマ','その他'];
+const questions = [
+  ['present','立ち会いがあった'],
+  ['observed','体を洗っているところを見てもらえた'],
+  ['beforeAfter','ビフォーアフターを確認してもらえた'],
+  ['wishes','ご葬家の希望を確認できた']
+];
+const phases = {
+  planned:['未着手',''], running:['進行中','blue'], waiting:['待機中','amber'], ended:['終了','green']
+};
+const reportStatuses = {
+  empty:['日報未登録','red'], draft:['下書き','amber'], editing:['変更を編集中','amber'], registered:['日報登録済み','blue'],
+  provisional:['仮提出済み','green'], submitted:['提出済み','green']
+};
+function caseData(id, data) {
+  return {
+    id, date:demoDate, family:'', funeral:'みどり葬祭', contact:'吉田', place:'', address:'', mapArea:'福岡県筑紫野市',
+    area:'筑紫野', sex:'男性', age:'88', religion:'浄土宗', time:'11:30', timeType:'確定',
+    until:'', travel:35, order:['化粧','るい痩'], orderedRobe:'', plannedStaff:[], move:'', wake:'', funeralTime:'', notes:'',
+    phase:'planned', startedAt:'', endedAt:'', events:[], checks:[], saved:null, draft:null,
+    provisional:false, submitted:false, priorId:'', attachment:'', ...data
+  };
+}
+function initialState() {
+  return {
+    version:1, branch:'筑紫野', car:'1号車', staff:['a','b'], shift:'ready', updated:'',
+    cases:[
+      caseData('C-01',{family:'青木家',place:'春日みどり会館・ご自宅', address:'福岡県春日市 はなみ町 1-2（架空）', mapArea:'福岡県春日市', until:'12:30', travel:35, notes:'ご自宅へ到着後、葬儀社の担当者へご連絡ください。',wake:'17:00'}),
+      caseData('C-02',{family:'林家',funeral:'あおば葬祭',contact:'井上',place:'福岡あおば会館',address:'福岡県福岡市 花の丘 3-4（架空）',mapArea:'福岡県福岡市',time:'13:00',timeType:'前後',travel:40,order:['湯灌','エバーキープ'],sex:'女性',age:'82',religion:'浄土真宗',notes:'会館の裏手にスタッフ用入口があります。',priorId:'H-01'})
+    ],
+    archive:[
+      caseData('H-01',{date:'2026-03-18',family:'林家',funeral:'あおば葬祭',contact:'井上',place:'福岡あおば会館',address:'福岡県福岡市 花の丘 3-4（架空）',mapArea:'福岡県福岡市',time:'14:30',order:['化粧'],notes:'前回は化粧のみを実施。',phase:'ended',startedAt:'14:31',endedAt:'15:12',submitted:true,saved:{decision:'same',start:'14:31',end:'15:12',actual:['化粧'],staff:['a','c'],roles:{a:['A'],c:['B']},paid:'なし',external:'身支度を整えました。',internal:'前回対応の確認用の入力例。',present:'はい'}}),
+      caseData('H-02',{date:'2026-03-13',family:'桜井家',funeral:'みどり葬祭',place:'筑紫野みどり会館',address:'福岡県筑紫野市 みどり町 5-6（架空）',time:'10:00',order:['湯灌'],phase:'ended',startedAt:'10:01',endedAt:'10:42',submitted:true,saved:{decision:'same',start:'10:01',end:'10:42',actual:['湯灌'],staff:['b','c'],roles:{b:['A'],c:['B']},paid:'なし',external:'ご希望の衣服でお支度しました。',internal:''}})
+    ]
+  };
+}
+const storageKey = 'chikushino-jintai-mock-v1';
+let storageAvailable = true;
+function restore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+    if (saved?.version===1 && Array.isArray(saved.cases) && Array.isArray(saved.archive)) {
+      for (const c of [...saved.cases,...saved.archive]) {
+        c.orderedRobe ??= '';
+        c.plannedStaff ??= [...(c.submitted ? c.saved.staff : saved.staff)];
+        for (const f of [c.saved,c.draft]) {
+          if (f && !f.decision && (c.submitted || (c.provisional && !c.draft))) {
+            f.decision=orderMatches(c,f)?'same':'changed';
+          }
+        }
+        if (c.provisional && !c.submitted && (c.draft || reportIssues(c,c.saved).length)) {
+          c.checks=[];
+          c.provisional=false;
+        }
+      }
+      return saved;
+    }
+  } catch { storageAvailable = false; }
+  return initialState();
+}
+let state;
+function save() {
+  try {
+    localStorage.setItem(storageKey,JSON.stringify(state));
+    storageAvailable = true;
+  } catch { storageAvailable = false; }
+}
+const app = document.querySelector('#app');
+const dialog = document.querySelector('#dialog');
+const toastElement = document.querySelector('#toast');
+const printElement = document.querySelector('#print');
+const session = {
+  screen:'board', id:'', back:'board', tab:'report', form:null, bodySide:'front', pen:'ペン',
+  setupEdit:false, query:'', date:'', toastTimer:0, confirm:null, openField:'',
+  focusCase:'', enlarged:false
+};
+const dateString = (date) => date.replace(/-/g,'/');
+const now = () => new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+const titleTime = (c) => c.timeType==='前後'?`${c.time} 前後`: c.until?`${c.time}–${c.until}`:c.time;
+const findCase = (id) => [...state.cases,...state.archive].find(c=>c.id===id);
+const staffName = (id) => crews[id]?.name || id;
+const needsRegistration = c => !c.saved || Boolean(c.draft);
+const isProvisional = c => c.submitted || (c.provisional && canSubmitCase(c));
+const reportStatus = c => c.submitted?'submitted':c.draft?(c.saved?'editing':'draft'):isProvisional(c)?'provisional':c.saved?'registered':'empty';
+const ordered = (list=state.cases) => [...list].sort((a,b)=>a.time.localeCompare(b.time)||a.id.localeCompare(b.id));
+const counts = () => ({
+  total:state.cases.length, saved:state.cases.filter(c=>!needsRegistration(c)).length,
+  provisionals:state.cases.filter(isProvisional).length
+});
+const stateBadge = (c) => badge(...phases[c.phase],true);
+const reportBadge = (c) => badge(...reportStatuses[reportStatus(c)]);
+const tags = (array=[]) => array.map(text=>`<span class="tag">${esc(text)}</span>`).join('');
+const avatar = id => `<span class="avatar" aria-hidden="true">${esc(staffName(id)[0])}</span>`;
+const staffChip = (id, active, context) => `<label class="check-chip"><input type="checkbox" data-${context}-staff="${id}" ${active?'checked':''}>${esc(staffName(id))}</label>`;
+function labelField(id,label,control,extra='') {
+  return `<div class="field ${extra}"><label for="${id}">${label}</label>${control}</div>`;
+}
+function input(id,label,value='',options={}) {
+  const {type='text',placeholder='',attr='',extra=''}=options;
+  return labelField(id,label,`<input id="${id}" ${attr} type="${type}" value="${esc(value)}" ${placeholder?`placeholder="${esc(placeholder)}"`:''}>`,extra);
+}
+function textarea(id,label,value='',extra='',placeholder='') {
+  return labelField(id,label,`<textarea id="${id}" data-field="${id}" placeholder="${esc(placeholder)}">${esc(value)}</textarea>`,extra);
+}
+function select(id,label,options,value='',attr='') {
+  return labelField(id,label,`<select id="${id}" ${attr}>${options.map(option=>`<option ${option===value?'selected':''}>${esc(option)}</option>`).join('')}</select>`);
+}
+const facts = items => `<dl class="facts">${items.map(([name,value])=>`<div><dt>${esc(name)}</dt><dd>${esc(value || '—')}</dd></div>`).join('')}</dl>`;
+function nav(mobile=false) {
+  const active = session.screen==='detail'||session.screen==='report'?session.back:session.screen;
+  return [
+    ['board','本日の業務','today'],['review','実施内容の確認','clip'],['history','履歴','history'],
+    ['sources',mobile?'資料':'資料・試用操作','book']
+  ].map(([target,label,glyph])=>`<button class="nav-button ${active===target?'active':''}" title="${label}" aria-label="${label}" ${active===target?'aria-current="page"':''} data-action="go" data-value="${target}">${icon(glyph)}<span class="nav-label">${label}</span></button>`).join('');
+}
+function render({top=false,focus=false}={}) {
+  initializeCanvas.observer?.disconnect();
+  const old = document.activeElement;
+  const focusId = old?.id;
+  const marker = old?.dataset.action ? [old.dataset.action,old.dataset.id||'',old.dataset.value||''] : null;
+  const screen = {
+    board:boardView, detail:detailView, report:reportView, review:reviewView,
+    history:historyView, sources:sourcesView, done:doneView
+  };
+  app.innerHTML = `<div class="shell ${session.screen==='report'?'writing':''}">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">${icon('clip')}</span><span><strong>人体日報</strong><small>施行記録</small></span></div>
+      <nav class="side-nav" aria-label="メニュー">${nav()}</nav>
+      <div class="side-bottom"><div class="side-footer"><i class="demo-dot"></i>操作モックアップ</div></div>
+    </aside>
+    <div>
+      <header class="topbar">
+        <span class="topbar-title">${icon('truck')} ${esc(state.branch)} ${esc(state.car)}</span>
+        <span class="mobile-brand"><span class="brand-icon">${icon('clip')}</span>人体日報</span>
+        <div class="topbar-actions">${badge('架空データ','green')} ${button('refresh','更新',{glyph:'refresh',look:'tiny'})}</div>
+      </header>
+      <main id="main">${screen[session.screen]()}</main>
+    </div>
+    <nav class="mobile-nav" aria-label="メニュー">${nav(true)}</nav>
+  </div>`;
+  if (session.screen==='report') {
+    app.querySelectorAll('[data-read-only] input,[data-read-only] textarea,[data-read-only] select').forEach(control=>control.disabled=true);
+    if (session.enlarged) {
+      const panel=app.querySelector('.expanded');
+      if (panel) {
+        app.append(panel);
+        app.querySelector('.shell').inert=true;
+      }
+    }
+    initializeCanvas();
+  }
+  if (top) window.scrollTo(0,0);
+  if (focus) app.querySelector('h1')?.focus({preventScroll:true});
+  else if (focusId) document.getElementById(focusId)?.focus({preventScroll:true});
+  else if (marker) [...app.querySelectorAll('[data-action]')].find(el=>[el.dataset.action,el.dataset.id||'',el.dataset.value||''].every((item,i)=>item===marker[i]))?.focus({preventScroll:true});
+}
+function heading(title, extra='',description='',date=false) {
+  return `<div class="page-heading"><div>${date?`<div class="date-line">${icon('today','sm')}<time datetime="${demoDate}">${dateLabel}</time></div>`:''}<h1 tabindex="-1">${esc(title)}</h1>${description?`<p class="muted small">${esc(description)}</p>`:''}</div>${extra}</div>`;
+}
+function metrics() {
+  const {total,saved,provisionals}=counts();
+  return `<div class="summary-strip">${[
+    ['本日の案件',total,'today'],['日報登録',saved,'note'],['仮提出',provisionals,'send']
+  ].map(([label,value,glyph],i)=>`<div class="metric"><span class="metric-box">${icon(glyph)}</span><div><small>${label}</small><strong class="mono">${value}</strong><span class="unit">${i?' / '+total:''} 件</span></div></div>`).join('')}</div>`;
+}
+function boardView() {
+  return `${heading('本日の業務','',state.shift==='done'?'本日の案件は提出済みです。':'',true)}${metrics()}
+    <div class="dashboard">
+      <section aria-labelledby="case-list-title"><div class="section-title"><h2 id="case-list-title">案件一覧</h2><span class="muted small">${icon('time','sm')} 指定時間順</span></div>
+      <div class="stack">${ordered().map(caseCard).join('')}</div></section>
+      <aside class="shift-rail stack ${state.shift==='ready'?'pre-shift':''}">${shiftCard()}${reviewCard()}</aside>
+    </div>`;
+}
+function shiftCard() {
+  if (state.shift==='ready' || session.setupEdit) {
+    return `<form class="setup" id="shift-form"><div class="panel-title"><h2>勤務設定</h2>${badge(state.shift==='ready'?'勤務前':'勤務中',state.shift==='ready'?'':'green',true)}</div>
+      <div class="fields">
+        ${select('branch','部署',['筑紫野','久留米'],state.branch,'name="branch"')}
+        ${select('car','号車',['1号車','2号車'],state.car,'name="car"')}
+        <div class="field span"><span class="field-label">施行スタッフ</span><div class="people">${['a','b','c','d'].map(id=>staffChip(id,state.staff.includes(id),'setup')).join('')}</div></div>
+      </div>
+      <p class="small muted setup-note">案件ごとに応援スタッフを追加できます。</p>
+      <button class="btn primary full" type="submit">${icon(state.shift==='ready'?'play':'check')} ${state.shift==='ready'?'勤務を開始':'勤務設定を保存'}</button>
+      ${session.setupEdit?button('cancel-setup','キャンセル',{look:'full quiet tiny'}):''}
+    </form>`;
+  }
+  return `<section class="setup"><div class="panel-title"><h2>勤務設定</h2>${badge(state.shift==='done'?'勤務終了':'勤務中','green',true)}</div>
+    <div class="setup-tag">${esc(state.branch)} ${esc(state.car)}</div>
+    <div class="crew-list" style="margin-top:11px">${state.staff.map(id=>`<div class="crew">${avatar(id)} ${esc(staffName(id))}</div>`).join('')}</div>
+    ${state.shift==='active'?button('edit-setup','勤務設定を変更',{glyph:'edit',look:'full tiny'}):''}
+  </section>`;
+}
+function formatNames(value) {
+  const names=value.split('、');
+  return names.map((name,i)=>`<span class="name-unit">${esc(name)}${i<names.length-1?'、':''}</span>`).join('');
+}
+function nextStep(c) {
+  const time=c.events.at(-1);
+  if (c.submitted) return ['report','日報を見る','note','一括提出済み'];
+  if (isProvisional(c)) return ['review-case','提出内容を見る','clip','仮提出済み'];
+  if (c.draft || c.saved) {
+    const f=c.draft||c.saved;
+    const issues=reportIssues(c,f);
+    if (issues.length) return ['fix','未入力を確認','pen',issues[0].text,issues[0].key];
+    if (c.draft) return ['report','日報を続ける','pen','日報の登録待ち'];
+    const names=pendingStaff(c).map(id=>staffName(id)+'さん');
+    if (names.length) return ['review-case','スタッフ確認','people',names.join('、')+'の確認待ち'];
+    return ['provisional','仮提出する','send','全員確認済み'];
+  }
+  if (c.phase==='running') return ['end','業務終了','stop',`${c.startedAt} 開始`];
+  if (c.phase==='waiting') return ['start','業務再開','play',`${time?.time||''} から待機中`];
+  if (c.phase==='ended') return ['report','日報を入力','pen',`${c.endedAt} 終了・日報未登録`];
+  return ['start','業務開始','play','開始前'];
+}
+function reviewCard() {
+  const {total,provisionals}=counts();
+  const ready=state.shift==='active'&&total===provisionals;
+  const remaining=ordered().filter(c=>!isProvisional(c));
+  const items=remaining.map(c=>{
+    const [action,,,hint,value]=nextStep(c);
+    const target=['start','end'].includes(action)?'show-case':action;
+    return `<button class="todo" data-action="${target}" data-id="${c.id}" data-value="${value||''}">
+      <span><strong>${esc(c.family)}</strong><span class="small">${formatNames(hint)}</span></span>${icon('arrow','sm')}</button>`;
+  });
+  return `<section class="panel"><div class="panel-title"><h2>${state.shift==='done'?'提出結果':'残りの作業'}</h2>${badge(remaining.length?`あと${remaining.length}件`:'完了',remaining.length?'amber':'green')}</div>
+    <div class="progress" role="progressbar" aria-label="仮提出済み案件数" aria-valuenow="${provisionals}" aria-valuemax="${total}"><span style="width:${provisionals/total*100}%"></span></div>
+    ${state.shift==='active'?items.join(''):''}
+    ${ready?button('submit-day','一括提出して業務終了',{glyph:'send',look:'primary full'}):''}
+    ${state.shift==='ready'?'<p class="muted small">勤務を開始すると、案件ごとの次の操作が表示されます。</p>':
+    button('go',state.shift==='done'?'提出内容を見る':'実施内容を確認',{value:'review',glyph:'clip',look:'full soft'})}
+  </section>`;
+}
+function caseCard(c) {
+  const active=state.shift==='active';
+  const [action,label,glyph,hint,value]=nextStep(c);
+  const secondary=[
+    button('map','地図',{id:c.id,glyph:'pin',look:'tiny'}),
+    button('detail','詳細',{id:c.id,glyph:'list',look:'tiny'})
+  ];
+  if (active && !c.saved) {
+    if (c.phase==='running') secondary.push(button('wait','待機',{id:c.id,glyph:'pause',look:'tiny'}));
+    if (c.phase==='waiting'||(c.phase==='running'&&action!=='end')) secondary.push(button('end','業務終了',{id:c.id,glyph:'stop',look:'tiny'}));
+    if (c.draft && ['planned','waiting'].includes(c.phase)) secondary.push(button('start',c.phase==='planned'?'業務開始':'業務再開',{id:c.id,glyph:'play',look:'tiny'}));
+  }
+  if (active && !['report','fix'].includes(action)) secondary.push(button('report',c.saved?'日報を編集':'日報を入力',{id:c.id,glyph:'pen',look:'tiny'}));
+  const main=button(action,label,{id:c.id,glyph,value,look:isProvisional(c)?'soft':'primary'});
+  return `<article class="case-card" id="case-${c.id}" tabindex="-1">
+    <div class="case-top"><div class="case-time"><strong class="mono">${esc(c.time)}</strong><small class="muted">${c.timeType==='前後'?'前後':c.until?`〜 ${esc(c.until)}`:'指定'}</small><small class="muted">${icon('truck','sm')} ${c.travel}分</small></div>
+    <div><div class="case-head"><h3>${esc(c.family)} ${c.followup?badge('後日対応','blue'):''}</h3><div class="case-states">${stateBadge(c)}${reportBadge(c)}</div></div>
+    <div class="case-meta"><span>${icon('pin','sm')}${esc(c.place)}</span><span>${icon('building','sm')}${esc(c.funeral)}</span></div>
+    ${c.address?`<p class="case-address muted small">${esc(c.address)}</p>`:''}
+    <div class="tag-list">${tags(c.saved?.actual||c.order)}${c.saved?`<small class="muted mono">実績 ${esc(c.saved.start)}–${esc(c.saved.end)}</small>`:''}</div>
+    ${active&&(c.phase!=='planned'||c.draft)?`<div class="case-hint">${formatNames(hint)}</div>`:''}</div></div>
+    <div class="case-ops"><div class="cluster">${secondary.join('')}</div>${active||c.submitted?main:''}</div></article>`;
+}
+const caseBack = () => button('back','戻る',{glyph:'back',look:'back quiet'});
+const reservationFacts = c => [
+  ['葬儀社',c.funeral],['担当者',c.contact?`${c.contact} 様`:''],
+  ['ご葬家',c.family],['管轄',c.area],['施行場所',c.place],['住所',c.address],
+  ['性別・年齢',[c.sex,c.age?`${c.age}歳`:''].filter(Boolean).join('・')],['宗派',c.religion],
+  ['指定時間',titleTime(c)],['施行予定',c.order.join('・')],
+  ['移動',c.move],['通夜',c.wake],['葬儀',c.funeralTime]
+];
+function orderSheet(c) {
+  const uploaded=c.attachment? `<div class="notice" style="margin-top:10px">${icon('clip','sm')} 添付ファイル名 ${esc(c.attachment)}</div>`:'';
+  return `<div class="order-sheet"><div class="panel-title"><h3>湯灌業務発注書</h3>${badge('見本','amber')}</div>
+    <p class="small muted">施行日 ${dateString(c.date)}</p>${facts([...reservationFacts(c),['有料仏衣',c.orderedRobe||'なし'],['予定スタッフ',staffPlan(c).map(staffName).join('、')]])}
+    ${c.notes?`<p style="margin-top:10px">${esc(c.notes)}</p>`:''}${uploaded}</div>`;
+}
+function detailView() {
+  const c=findCase(session.id);
+  if (!c) return missingCase();
+  const prior=findCase(c.priorId);
+  const readOnly=c.submitted;
+  const actions=button('report',readOnly?'日報を見る':'日報を入力',{id:c.id,glyph:'pen',look:'primary',off:!readOnly&&state.shift!=='active'});
+  return `${caseBack()}${heading('業務詳細',actions,c.family+' · '+titleTime(c))}
+    <div class="detail-grid"><div class="stack">
+    <section class="panel"><div class="panel-title"><h2>基本情報</h2>${stateBadge(c)}</div>
+      ${facts(reservationFacts(c))}
+      <div class="cluster" style="margin-top:13px">${button('map','地図・住所',{glyph:'pin',id:c.id})}
+      ${!readOnly?button('edit-case','基本情報を編集',{glyph:'edit',id:c.id}):''}</div></section>
+    ${c.notes?`<section class="panel"><div class="panel-title"><h2>特記事項</h2></div><p>${esc(c.notes)}</p></section>`:''}
+    ${c.events.length?`<section class="panel"><div class="panel-title"><h2>操作記録</h2></div>${facts(c.events.map(e=>[({start:'開始',resume:'再開',wait:'待機',end:'終了'})[e.type],e.time]))}</section>`:''}
+    </div><div class="stack">
+    <section class="panel"><div class="panel-title"><h2>発注書</h2></div>${orderSheet(c)}</section>
+    ${c.saved?`<section class="panel"><div class="panel-title"><h2>人体日報</h2>${reportBadge(c)}</div>
+      ${facts([['実施時間',`${c.saved.start}–${c.saved.end}`],['施行内容',c.saved.actual.join('・')],['施行スタッフ',c.saved.staff.map(staffName).join('、')]])}
+      <div class="cluster" style="margin-top:12px">${actions}${button('print','納品書を印刷',{id:c.id,glyph:'print'})}</div></section>`:''}
+    ${prior?`<section class="panel"><div class="panel-title"><h2>前回の履歴</h2></div><p>${dateString(prior.date)}　${esc(prior.order.join('・'))}</p>
+      ${button('detail','前回の業務詳細',{id:prior.id,glyph:'history',look:'tiny soft',value:'keep-back'})}</section>`:''}
+    ${readOnly?button('followup','後日・手直しを登録',{id:c.id,glyph:'plus',look:'soft full',off:state.shift!=='active'}):''}
+    </div></div>`;
+}
+function missingCase() {
+  return `${heading('案件を表示できません')}${button('go','本日の業務へ',{value:'board',look:'primary'})}`;
+}
+function blankForm(c) {
+  return {
+    start:c.startedAt, end:c.endedAt, decision:'', actual:[...c.order], staff:[...state.staff], roles:{},
+    size:'', change:[], garment:'', garmentAction:[], paid:c.orderedRobe?'あり':'なし', robe:c.orderedRobe||'', casket:'選択してください',
+    beads:'', coins:'', cosmetics:'', nails:'', casketItems:'', givenBack:'', jewelry:'',
+    mouth:'', internal:'', external:'', extra:'', present:'', observed:'', beforeAfter:'',
+    wishes:'', treatment:'', suction:'', preservative:'', strokes:{front:[],rear:[],memo:[]}
+  };
+}
+const assignedRoles = (f,id) => f.roles?.[id] || [];
+const treatmentNeeded = f => f.actual.some(menu=>menu==='エバーキープ'||menu==='エコキープ');
+function sameMembers(left,right) {
+  return left.length===right.length && left.every(value=>right.includes(value));
+}
+function orderMatches(c,f) {
+  const robeMatches=f.paid==='あり' ? !!c.orderedRobe && f.robe?.trim()===c.orderedRobe : !c.orderedRobe;
+  return sameMembers(c.order,f.actual) && robeMatches;
+}
+function staffPlan(c) {
+  if (c.plannedStaff?.length) return c.plannedStaff;
+  return c.submitted && c.saved ? c.saved.staff : state.staff;
+}
+function compareOrder(c,f) {
+  const rows=[];
+  const add=(label,plan,actual,status)=>rows.push({label,plan,actual,status});
+  for(const name of new Set([...c.order,...f.actual])) {
+    const planned=c.order.includes(name);
+    const done=f.actual.includes(name);
+    add(name,planned?'あり':'なし',done?'あり':'なし',!planned?'追加':!done?'取消':'一致');
+  }
+  const robe=f.paid==='あり' ? f.robe?.trim()||'詳細未入力' : '';
+  add('有料仏衣',c.orderedRobe||'なし',robe||'なし',
+    c.orderedRobe===robe?'一致':!robe?'取消':!c.orderedRobe?'追加':'変更');
+  const planned=staffPlan(c);
+  const team=ids=>ids.length+'名　'+ids.map(staffName).join('、');
+  add('施行スタッフ',team(planned),team(f.staff),sameMembers(planned,f.staff)?'一致':'変更');
+  return rows;
+}
+function comparisonTable(c,f) {
+  const rows=compareOrder(c,f);
+  const changes=rows.filter(row=>row.status!=='一致');
+  function cell(label,value) {
+    if (label!=='施行スタッフ') return esc(value);
+    const [count,names]=value.split('　');
+    return `<span class="team-size">${esc(count)}</span>${formatNames(names)}`;
+  }
+  return `<div class="compare"><div class="compare-title"><h3>発注・予定と実績</h3>
+    ${changes.length?badge(`変更 ${changes.length}件`,'amber'):badge('すべて一致','green')}</div>
+    <table><thead><tr><th>項目</th><th>発注・予定</th><th>実績</th><th>判定</th></tr></thead>
+    <tbody>${rows.map(({label,plan,actual,status})=>`<tr class="${status==='一致'?'':status==='取消'?'removed':'revised'}">
+      <th scope="row">${esc(label)}</th><td>${cell(label,plan)}</td><td>${cell(label,actual)}</td>
+      <td>${badge(status,status==='一致'?'green':status==='取消'?'red':'amber')}</td></tr>`).join('')}</tbody></table>
+    ${f.extra?.trim()?`<p class="small change-note">変更メモ　${esc(f.extra)}</p>`:''}</div>`;
+}
+function reportIssues(c,f) {
+  if (!f) return [{key:'start',text:'日報が未登録です',required:true}];
+  const issues=[];
+  const add=(key,text,required=false)=>issues.push({key,text,required});
+  if (!f.start) add('start','開始時刻が未入力です',true);
+  if (!f.end) add('end','終了時刻が未入力です',true);
+  if (f.start && f.end && f.end<f.start) add('end','終了時刻が開始時刻より前です',true);
+  if (!f.decision) add('choice','「発注どおり」か「変更あり」を選んでください',true);
+  if (!f.actual.length) add('menus','実施内容を選んでください',true);
+  if (!f.staff.length) add('crew','施行スタッフを選んでください',true);
+  for(const id of f.staff) {
+    if (!assignedRoles(f,id).length) add('part-'+id,staffName(id)+'さんの担当パートが未選択です');
+  }
+  if (f.paid==='あり' && !f.robe?.trim()) add('robe','有料仏衣の品名・色が未入力です');
+  if (treatmentNeeded(f) && ![f.treatment,f.suction,f.preservative].some(value=>value?.trim())) {
+    add('treatment','処置日報が未入力です');
+  }
+  if (f.decision==='same' && !orderMatches(c,f)) add('choice','発注内容と実績が異なります。変更内容を確認してください',true);
+  if (!issues.length && !deliveryMatches(c,f)) add('delivery','納品書への反映内容を確認してください',true);
+  return issues;
+}
+function minutes(time) {
+  const [h,m]=time.split(':').map(Number);
+  return 60*h+m;
+}
+function timeWarnings(c,f) {
+  if (!f?.start || !f.end || f.end<f.start) return [];
+  if (f.start===f.end) return ['施行時間が0分です。開始・終了時刻を確認してください。'];
+  const warnings=[];
+  for (const other of state.cases) {
+    if (other.id===c.id || c.date!==other.date) continue;
+    const record=other.draft||other.saved;
+    if (!record?.start || !record.end || !record.staff.some(id=>f.staff.includes(id))) continue;
+    const overlap=Math.min(minutes(f.end),minutes(record.end))-Math.max(minutes(f.start),minutes(record.start));
+    if(overlap>0) warnings.push(`${c.family}と${other.family}で同じスタッフの施行時間が${overlap}分重複しています。`);
+  }
+  return warnings;
+}
+function duration(f) {
+  if (!f?.start || !f.end || f.end<f.start) return '';
+  return `${minutes(f.end)-minutes(f.start)}分`;
+}
+function pendingStaff(c) {
+  return (c.saved?.staff||[]).filter(id=>!c.checks.includes(id));
+}
+function canSubmitCase(c) {
+  return !needsRegistration(c) && !reportIssues(c,c.saved).length && !pendingStaff(c).length;
+}
+function issueButtons(c,issues,inline=false) {
+  return issues.map(({key,text})=>button(inline?'jump':'fix',text,{id:c.id,value:key,look:'issue-link',glyph:'arrow'})).join('');
+}
+function issueSummary(c,f) {
+  const issues=reportIssues(c,f);
+  const warnings=timeWarnings(c,f);
+  return `${issues.length?`<div class="notice alert"><strong>入力を確認してください</strong>${issueButtons(c,issues,true)}</div>`:''}
+    ${warnings.map(text=>`<p class="notice precaution">${esc(text)}</p>`).join('')}`;
+}
+function checksField(label,name,options,selected) {
+  return `<fieldset><legend>${esc(label)}</legend><div class="people">${options.map(value=>`<label class="check-chip"><input type="checkbox" data-array="${name}" value="${esc(value)}" ${selected.includes(value)?'checked':''}>${esc(value)}</label>`).join('')}</div></fieldset>`;
+}
+function sectionTabs(items,area='report') {
+  return `<div class="tabs" role="tablist" aria-label="${area==='report'?'日報のページ':'履歴の表示'}">
+    ${items.map(([name,label,glyph])=>`<button type="button" class="tab" role="tab" id="tab-${name}" aria-controls="panel-${name}" aria-selected="${session.tab===name}" tabindex="${session.tab===name?'0':'-1'}" data-action="tab" data-value="${name}">${icon(glyph,'sm')}${label}</button>`).join('')}</div>`;
+}
+function reportView() {
+  const c=findCase(session.id);
+  if (!c) return missingCase();
+  const f=session.form;
+  const readOnly=c.submitted;
+  const pages={
+    report:()=>bodyReport(c,f),
+    delivery:()=>deliveryReport(c,f,readOnly),
+    internal:()=>internalReport(f)
+  };
+  return `<div class="report-head">
+    <div class="report-identity">${button('back','戻る',{glyph:'back',iconOnly:true})}
+      <div><h1 tabindex="-1">人体日報 <strong>${esc(c.family)}</strong></h1>
+        <p>${esc(c.funeral)}　${esc(c.place)}</p></div>
+      <span class="report-status">${reportBadge(c)}</span>
+      ${session.tab==='report'?`<div class="jump-links">${button('jump','お支度',{value:'preparation',look:'tiny'})}${button('jump','スタッフ・パート',{value:'crew',look:'tiny'})}</div>`:''}
+      ${button('order','発注書',{id:c.id,glyph:'note',look:'tiny'})}</div>
+    ${sectionTabs([['report','人体日報','clip'],['delivery','社外用納品書','note'],['internal','社内メモ・調査','list']])}</div>
+    <section id="panel-${session.tab}" role="tabpanel" aria-labelledby="tab-${session.tab}" ${readOnly?'data-read-only="true"':''}>
+      ${pages[session.tab]()}
+    </section>
+    <div class="sticky-actions"><small class="muted" id="draft-message">${readOnly?'提出済みの日報':c.draft?'下書きを保存中の案件です。':'打刻を忘れた場合は時刻を入力できます。'}</small>
+      <div class="cluster">${readOnly?button('print','納品書を印刷',{id:c.id,glyph:'print',look:'primary'}):
+        `${button('save-draft','下書き保存',{id:c.id})}${button('register','日報を登録',{id:c.id,glyph:'check',look:'primary'})}`}</div></div>`;
+}
+function phrases(key,options) {
+  return `<div class="phrases">${options.map(value=>button('phrase',value,{id:key,value,look:'tiny soft'})).join('')}</div>`;
+}
+function bodyReport(c,f) {
+  const readOnly=c.submitted;
+  const changed=f.decision==='changed';
+  const selectField=(key,label,values)=>select(key,label,values,f[key],`data-field="${key}"`);
+  const field=(key,label)=>input(key,label,f[key],{attr:`data-field="${key}"`});
+  const timeField=(key,label)=>input(key,label,f[key],{type:'time',attr:`data-field="${key}"`});
+  return `<div class="report-grid workspace">
+  <div class="left-form stack">
+    <section class="panel form">
+      <div class="report-toolbar"><h2>施行実績</h2>${!readOnly?button('example','入力例を補完',{glyph:'plus',look:'tiny soft'}):''}</div>
+      <div class="order-band"><span>発注</span><strong>${esc(c.order.join('・'))}</strong><small>仏衣 ${esc(c.orderedRobe||'なし')}</small>
+        <small>指定 ${esc(titleTime(c))}</small></div>
+      <div class="fields clock-fields">
+        ${timeField('start','開始時刻（必須）')}${timeField('end','終了時刻（必須）')}
+        <div class="duration"><small>施行時間</small><strong id="duration">${duration(f)||'—'}</strong></div>
+      </div>
+      <div id="clock-feedback" aria-live="polite">${clockFeedback(c,f)}</div>
+      <fieldset id="choice"><legend>施行内容・有料仏衣の確認（必須）</legend>
+        <div class="decision">${[['same','発注どおり'],['changed','変更あり']].map(([value,label])=>button('decision',label,{value,look:'decision-btn',pressed:f.decision===value,off:readOnly,glyph:value==='same'?'check':'edit'})).join('')}</div>
+      </fieldset>
+      ${changed?`<div id="menus">${checksField('実施した内容（複数選択可）','actual',menus,f.actual)}</div>
+        ${textarea('extra','追加・取消の理由や補足',f.extra,'','必要に応じて入力')}
+        ${readOnly?'':phrases('extra',['ご葬家のご希望','担当者へ確認済み','現場で追加依頼'])}`:
+        f.decision?`<div class="tag-list">${tags(f.actual)}${f.extra?`<small>${esc(f.extra)}</small>`:''}</div>`:''}
+      <div class="fields">
+        ${selectField('paid','有料仏衣',['なし','あり'])}
+        ${f.paid==='あり'?input('robe','品名・色（仮提出前に必須）',f.robe,{attr:'data-field="robe"',placeholder:'例　花柄・パープル'}):''}
+        ${selectField('casket','納棺',['選択してください','有','無','布団安置','済'])}
+      </div>
+      ${f.paid==='あり'&&!readOnly?phrases('robe',['花柄・パープル','無地・ホワイト']):''}
+    </section>
+    ${treatmentNeeded(f)?`<section class="panel form"><div class="report-toolbar"><h2>処置日報</h2>${badge('仮提出前に記入','amber')}</div>
+      ${textarea('treatment','注意事項・状態／処置内容',f.treatment)}
+      <div class="fields">${field('suction','吸引処置の記録')}${field('preservative','防腐処置の記録')}</div>
+      <p class="small muted">該当する欄に1つ以上記入してください。</p></section>`:''}
+    <section class="panel form" id="preparation"><h2>お支度と納棺</h2>
+      ${checksField('着替え','change',['セット','準備','そのまま','有料'],f.change)}
+      ${checksField('着衣の取扱い','garmentAction',['納棺','返却','供え','処分','なし'],f.garmentAction)}
+      <div class="fields">${field('garment','お着せした服')}${selectField('size','体格',['','S','M','L','LL','長身'])}</div>
+      ${readOnly?'':phrases('garment',['お着物','浴衣','ご持参の洋服'])}
+      ${field('mouth','お口元（社内用）')}
+      ${f.actual.some(menu=>['化粧','湯灌'].includes(menu))||f.cosmetics?`${field('cosmetics','お化粧')}${readOnly?'':phrases('cosmetics',['自然な仕上がり','薄め','ご家族と一緒に実施'])}`:''}
+      <details class="extra" data-open="more" ${session.openField==='more'?'open':''}><summary>数珠・六文銭・納めた物など</summary>
+        <div class="fields">${[['beads','お数珠'],['coins','六文銭'],['nails','爪'],['casketItems','納めた物'],['givenBack','お返しした物'],['jewelry','貴金属']].map(([id,label])=>field(id,label)).join('')}</div>
+      </details>
+    </section>
+    <section class="panel form" id="crew"><h2>施行スタッフ・担当パート</h2>
+      <div class="people">${Object.keys(crews).map(id=>staffChip(id,f.staff.includes(id),'report')).join('')}</div>
+      ${f.staff.map(id=>`<div class="role-row" id="part-${id}"><span class="inline">${avatar(id)} <strong>${esc(staffName(id))}</strong></span>
+        <div class="people" aria-label="${esc(staffName(id))}の担当パート">${['A','B','C'].map(role=>`<label class="check-chip"><input type="checkbox" aria-label="${esc(staffName(id))} パート${role}" data-role-id="${id}" value="${role}" ${assignedRoles(f,id).includes(role)?'checked':''}> ${role}</label>`).join('')}</div></div>`).join('')}
+      <p class="small muted">仮提出までに各スタッフの担当パートを選んでください。</p>
+    </section>
+    ${readOnly?'':`<div id="report-issues" aria-live="polite">${issueSummary(c,f)}</div>`}
+  </div>
+  <div class="draw-column">${canvasPanel(readOnly)}</div></div>`;
+}
+function clockFeedback(c,f) {
+  if (f.start&&f.end&&f.end<f.start) return '<p class="notice alert">終了時刻が開始時刻より前です。</p>';
+  return timeWarnings(c,f).map(warning=>`<p class="notice precaution">${esc(warning)}</p>`).join('');
+}
+function canvasPanel(readOnly) {
+  const sides=[['front','前面'],['rear','後面'],['memo','手書きメモ']];
+  const current=sides.find(([side])=>session.bodySide===side)[1];
+  return `<section class="panel pad-panel ${session.enlarged?'expanded':''}" ${session.enlarged?'role="dialog" aria-modal="true" aria-label="手書き拡大"':''}>
+    <div class="panel-title"><h2>${session.enlarged?esc(findCase(session.id).family)+' · ':''}人体図・手書き</h2>
+      ${button('expand-pad',session.enlarged?'拡大を終了':'拡大',{look:'tiny',glyph:session.enlarged?'close':'expand'})}</div>
+    <div class="canvas-controls sides">${sides.map(([side,label])=>button('body-side',label,{value:side,pressed:session.bodySide===side,look:'tiny'})).join('')}</div>
+    <div class="canvas-frame ${session.bodySide==='memo'?'memo-frame':''}"><canvas id="body-pad" aria-label="${current==='手書きメモ'?current:current+'の人体図'}" role="img"></canvas></div>
+    ${!readOnly?`<div class="canvas-controls tools" aria-label="記入ツール">${['ペン','消しゴム','× 点滴','⊗ 針痕','‡ 縫合','● その他'].map(tool=>button('pen',tool,{value:tool,pressed:session.pen===tool,look:'tiny'})).join('')}</div>
+      <div class="canvas-controls last-tools">${button('undo','元に戻す',{glyph:'undo',look:'tiny'})}${button('clear-pad','この面を消す',{look:'tiny quiet'})}</div>`:''}
+    <p class="small muted">${readOnly?'社内用・閲覧のみ':'社内用　白い枠にペン・指・マウスで記入'}</p>
+  </section>`;
+}
+function deliveryDocument(c,f) {
+  return `<div class="doc-skin"><div class="doc-top"><div><h2>納品書</h2><p class="small muted">湯灌・施行実施内容</p></div>${badge('見本','amber')}</div>
+    <p class="recipient"><strong>${esc(c.funeral)} 御中</strong></p>
+    ${facts([['施行日',dateString(c.date)],['ご葬家',c.family],['施行場所',c.place],['実施内容',f.actual.join('・')],
+    ['有料仏衣',f.paid==='あり'?(f.robe||'あり'):'なし'],['納棺',f.casket==='選択してください'?'':f.casket]])}
+    <h3>葬儀社への伝達事項</h3><p class="delivery-message" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(f.external || '—')}</p></div>`;
+}
+function deliveryMatches(c,f) {
+  if (!f.decision || !f.actual.length || (f.paid==='あり'&&!f.robe?.trim())) return false;
+  const doc=document.createElement('template');
+  doc.innerHTML=deliveryDocument(c,f);
+  const fields=new Map([...doc.content.querySelectorAll('dt')].map(el=>[el.textContent,el.nextElementSibling.textContent]));
+  const actual=fields.get('実施内容')?.split('・')||[];
+  return sameMembers(actual,f.actual)
+    && fields.get('ご葬家')===c.family
+    && fields.get('施行日')===dateString(c.date)
+    && fields.get('施行場所')===c.place
+    && fields.get('有料仏衣')===(f.paid==='あり'?f.robe:'なし')
+    && fields.get('納棺')===(!f.casket||f.casket==='選択してください'?'—':f.casket)
+    && doc.content.querySelector('.recipient').textContent===`${c.funeral} 御中`
+    && doc.content.querySelector('.delivery-message').textContent===(f.external||'—').replace(/\r\n?/g,'\n');
+}
+function deliveryPreview(c,f) {
+  if (!f.decision) return '<p class="notice info">人体日報で発注どおりか変更ありかを選ぶと、納品書を確認できます。</p>';
+  const checked=deliveryMatches(c,f);
+  return `<div class="delivery-status">${checked?badge('実績と照合済み','green'):badge('実績を要確認','amber')}</div>${deliveryDocument(c,f)}`;
+}
+function deliveryReport(c,f,readOnly) {
+  return `<div class="report-grid"><section class="panel form"><h2>葬儀社への伝達事項</h2>
+    <p class="notice info">ここに入力した内容が納品書に入ります。</p>
+    ${textarea('external','伝達事項',f.external,'','例：ご希望のお着物でお支度しました。')}
+    ${!readOnly?phrases('external',['ご希望のお着物でお支度しました。','ご家族に仕上がりをご確認いただきました。']):''}
+    ${!readOnly?`<div>${button('print','納品書を印刷',{id:c.id,glyph:'print'})}</div>`:''}</section>
+    <section class="panel"><div class="panel-title"><h2>納品書プレビュー</h2></div><div id="delivery-preview">${deliveryPreview(c,f)}</div></section></div>`;
+}
+function internalReport(f) {
+  return `<div class="report-grid">
+    <section class="panel form"><div class="panel-title"><h2>社内メモ</h2>${badge('社内用','blue')}</div>
+    ${textarea('internal','ご葬家の様子・引き継ぎ事項',f.internal,'','例：ご家族が一緒にお化粧をされた。')}
+    ${findCase(session.id).submitted?'':phrases('internal',['ご家族がお化粧に参加。','担当者へ申し送り済み。','立ち会いなし。'])}
+    </section>
+    <section class="panel form"><div class="panel-title"><h2>調査項目</h2>${badge('任意') }</div>
+      ${questions.map(([id,question])=>`<div class="survey-row"><span id="question-${id}">${esc(question)}</span><div class="people" role="group" aria-labelledby="question-${id}">${['はい','いいえ','未回答'].map(answer=>`<label class="check-chip"><input type="radio" name="${id}" data-field="${id}" value="${answer==='未回答'?'':answer}" ${(f[id]||'未回答')===answer?'checked':''}>${answer}</label>`).join('')}</div></div>`).join('')}
+    </section></div>`;
+}
+function reviewView() {
+  const {total,saved,provisionals}=counts();
+  const done=state.shift==='done';
+  const ready=state.shift==='active'&&total>0&&total===provisionals;
+  const help=done?'この日の業務は完了しています。':state.shift==='ready'?'本日の業務から勤務を開始してください。':
+    ready?'全件の仮提出が完了しました。':`仮提出まであと${total-provisionals}件です。`;
+  const list=ordered().sort((a,b)=>Number(b.id===session.focusCase)-Number(a.id===session.focusCase));
+  return `${heading('実施内容の確認','',done?'一括提出済み':'案件ごとに実績と納品書を確認して仮提出します。',true)}
+    <div class="review-grid"><section class="stack" aria-label="案件の実施内容">${list.map(reviewRow).join('')}</section>
+    <aside class="rail-sticky panel"><div class="panel-title"><h2>本日の一括提出</h2></div>
+      <ul class="checklist"><li>${icon(saved===total?'check':'circle','sm')} 登録済み <strong>${saved} / ${total}</strong></li>
+      <li>${icon(provisionals===total?'check':'circle','sm')} 仮提出済み <strong>${provisionals} / ${total}</strong></li></ul>
+      <div class="notice ${!done&&!ready?'alert':''}" style="margin-bottom:12px">${help}</div>
+      ${done?button('go','履歴を開く',{value:'history',glyph:'history',look:'soft full'}):button('submit-day','一括提出して業務終了',{glyph:'send',look:'primary full',off:!ready})}
+      ${!done&&state.shift==='active'?ordered().filter(c=>!isProvisional(c)).map(c=>`<button class="todo" data-action="review-case" data-id="${c.id}"><span><strong>${esc(c.family)}</strong><span class="small">${formatNames(nextStep(c)[3])}</span></span>${icon('arrow','sm')}</button>`).join(''):''}
+    </aside></div>`;
+}
+function reviewRow(c) {
+  const f=c.saved;
+  const locked=isProvisional(c);
+  const pending=needsRegistration(c);
+  const issues=locked?[]:reportIssues(c,c.draft||f);
+  const editable=state.shift==='active'&&!pending&&!issues.length&&!locked;
+  const open=button('report',c.submitted?'日報を見る':c.draft?'日報を続ける':f?'日報を編集':'日報を入力',{id:c.id,glyph:'pen',look:'tiny',off:state.shift==='ready'});
+  const info=`<div class="review-row"><div><p class="small muted mono">予約 ${esc(titleTime(c))} · ${esc(c.funeral)}　${esc(c.contact)} 様</p>
+    <h2>${esc(c.family)}</h2><p class="small muted">${esc(c.place)}</p></div>${reportBadge(c)}</div>`;
+  const issueBox=issues.length&&state.shift==='active'?`<div class="notice alert"><strong>仮提出前の確認</strong>${issueButtons(c,issues)}</div>`:'';
+  if (pending) {
+    return `<article class="panel review-item">${info}${issueBox}<div class="review-footer"><span class="small">${c.draft?'下書きを登録してください。':'日報の登録待ち'}</span>${open}</div></article>`;
+  }
+  const warnings=timeWarnings(c,f);
+  const checks=f.staff.map(id=>`<label class="check-chip"><input type="checkbox" data-review-case="${c.id}" value="${id}" ${c.checks.includes(id)||c.submitted?'checked':''} ${editable?'':'disabled'}>
+    ${esc(staffName(id))} <span class="role-stamp">${esc(assignedRoles(f,id).join('・')||'未選択')}</span></label>`).join('');
+  return `<article class="panel review-item">${info}
+    <div class="actual-clock">${icon('time','sm')} 実績 <strong>${esc(f.start)}–${esc(f.end)}</strong>（${duration(f)}）</div>
+    ${comparisonTable(c,f)}
+    ${issueBox}
+    ${!c.submitted&&warnings.length?`<div class="notice precaution">${warnings.map(esc).join('<br>')}${button('fix','時刻を見直す',{id:c.id,value:'start',look:'issue-link',glyph:'arrow'})}</div>`:''}
+    <details class="delivery-check"><summary>納品書の反映内容を確認　${deliveryMatches(c,f)?badge('実績と照合済み','green'):badge('要確認','amber')}</summary>${deliveryDocument(c,f)}</details>
+    <div class="review-label"><h3>スタッフ確認</h3><span>${locked?'確認済み':`残り${pendingStaff(c).length}人`}</span></div>
+    <div class="review-checks">${checks}</div>
+    <div class="review-footer">${open}${locked?badge(c.submitted?'提出済み':'仮提出済み','green'):button('provisional','この案件を仮提出',{id:c.id,glyph:'send',look:'primary',off:!editable||!canSubmitCase(c)})}</div>
+    </article>`;
+}
+function historyResults() {
+  const key=session.query.toLocaleLowerCase().trim().replace(/\s+/g,' ');
+  const filtered=[...state.archive,...state.cases.filter(c=>c.submitted)].filter(c=>{
+    const haystack=[c.family,c.funeral,c.place,c.address,c.order.join(' '),c.saved?.actual?.join(' '),c.saved?.staff?.map(staffName).join(' ')].join(' ').toLocaleLowerCase();
+    return (!session.date||c.date===session.date)&&(!key||key.split(' ').every(word=>haystack.includes(word)));
+  }).sort((a,b)=>b.date.localeCompare(a.date)||a.time.localeCompare(b.time));
+  return `<p class="muted small" style="margin-bottom:8px" role="status">${filtered.length}件</p>
+    <div class="stack">${filtered.length?filtered.map(c=>`<article class="panel history-row"><div>
+      <p class="small muted mono">${dateString(c.date)}　${esc(titleTime(c))}</p><h3>${esc(c.family)} ${c.followup?badge('後日対応','blue'):''}</h3>
+      <p class="muted small">${esc(c.funeral)} · ${esc(c.place)}</p><p class="muted small">${esc(c.address)} · ${esc(c.saved.staff.map(staffName).join('、'))}</p>
+      </div>${button('detail','詳細',{id:c.id,glyph:'arrow',look:'soft tiny'})}</article>`).join(''):
+      '<div class="empty"><h2>該当する履歴がありません</h2><p class="muted small">施行日または検索語を変更してください。</p></div>'}</div>`;
+}
+function historyView() {
+  return `${heading('履歴','','施行日・ご葬家・葬儀社名などで探せます。')}
+    <div class="stack"><form class="panel search" id="history-search">
+    ${input('search-key','検索語',session.query,{type:'search',extra:'query',placeholder:'ご葬家名・会館・住所・スタッフ名'})}
+    ${input('search-date','施行日',session.date,{type:'date'})}
+    <button class="btn primary" type="submit">${icon('search')} 検索</button>
+    </form><div id="history-results">${historyResults()}</div></div>`;
+}
+function doneView() {
+  const {total}=counts();
+  return `<section class="success"><div class="success-mark">${icon('check')}</div><h1 tabindex="-1">お疲れ様でした</h1>
+    <p>本日の人体日報 ${total} 件を一括提出しました。</p><p class="muted small">提出済みの案件は履歴から確認できます。</p>
+    <div class="cluster">${button('go','本日の業務へ',{value:'board',look:'primary'})}${button('go','履歴を開く',{value:'history',glyph:'history'})}</div></section>`;
+}
+function sourcesView() {
+  const documents = [
+    ['添付・SharePoint','アプリ画面遷移_筑紫野案.pptx','https://kandkserve-my.sharepoint.com/personal/chikushino_kei-and-kei_com/_layouts/15/Doc.aspx?sourcedoc=%7B80A6C81C-4227-4A8B-8156-25754F41252B%7D&web=1','全35枚。勤務開始、時系列の案件、状態の切り替え、日報、実施内容確認、業務終了、履歴・手直しの画面遷移。'],
+    ['SharePoint','アプリ 人体日報 筑紫野.xlsx','https://kandkserve-my.sharepoint.com/personal/chikushino_kei-and-kei_com/_layouts/15/Doc.aspx?sourcedoc=%7B495D1A75-59B0-4675-A827-3AB8D5434F0B%7D&web=1','発注情報、自部署の日報項目、有料仏衣、処置日報の表示条件。お口元と社内特記事項は納品書の対象外。'],
+    ['SharePoint','筑紫野スタッフから出た意見まとめ','https://kandkserve-my.sharepoint.com/personal/chikushino_kei-and-kei_com/_layouts/15/Doc.aspx?sourcedoc=%7B5E968691-1F91-43CB-9526-AFA4514B8EC9%7D&web=1','タブレットでの視認性、応援スタッフ、打刻と連絡の二重操作、着衣の複数選択。'],
+    ['SharePoint','アプリ開発_要望一覧.xlsx','https://kandkserve.sharepoint.com/sites/IT/_layouts/15/Doc.aspx?sourcedoc=%7B15C3B140-B35F-4F60-8B76-174A75E82FE7%7D&web=1','A・B・Cパート、実際の施行日で検索、発注と実績の体格、履歴に氏名と住所。'],
+    ['SharePoint','既存版 v1.0 納品予定アプリ.pdf','https://kandkserve.sharepoint.com/sites/IT-/Shared%20Documents/%E3%83%87%E3%83%BC%E3%82%BF%E7%AE%A1%E7%90%86/%E7%B4%8D%E5%93%81%E4%BA%88%E5%AE%9A%E3%82%A2%E3%83%97%E3%83%AA.pdf?web=1','発注反映、実績時刻の修正、人体図の前後、前回日報を参照した後日・手直し。'],
+    ['Teams','ITチームの筑紫野入力様式共有','https://teams.microsoft.com/l/message/19%3aTTVOAJY9nC_08TmOwxKNS1XEWz36WY_7bb7uS02vhcU1%40thread.tacv2/1779238706368?groupId=169fca8a-a84c-4b9d-912f-2fb73f919dd4&createdTime=1779238708000','検索結果で資料の共有を確認。入力項目はSharePointのExcel本文で確認。'],
+    ['Plaud','4月21日 設計統合会議（SharePointの別要約）','https://kandkserve-my.sharepoint.com/personal/kimura_naotaka_kei-and-kei_com/Documents/%E6%9C%A8%E6%9D%91%E7%9B%B4%E8%B2%B4/%E4%BC%9A%E8%AD%B0%E9%96%A2%E9%80%A3/%E7%B5%8C%E5%96%B6%E4%BC%9A%E8%AD%B0%E3%83%BB%E8%AD%B0%E4%BA%8B%E9%8C%B2/%E8%A6%81%E7%A2%BA%E8%AA%8D/04-21%20%E8%A8%AD%E8%A8%88%E7%B5%B1%E5%90%88%E4%BC%9A%E8%AD%B0_%20%E6%A5%AD%E5%8B%99%E7%AE%A1%E7%90%86%E3%82%A2%E3%83%97%E3%83%AA%E5%85%B1%E9%80%9AUI%E3%83%BB%E6%97%A5%E5%A0%B1%E9%81%8B%E7%94%A8%E3%83%BB%E6%9B%B8%E9%A1%9E%E8%87%AA%E5%8B%95%E5%8C%96%E3%83%BB%E9%80%9A%E7%9F%A5_%E5%B1%A5%E6%AD%B4%E5%BC%B7%E5%8C%96%E3%81%AE%E5%85%A8%E7%A4%BE%E6%96%B9%E9%87%9D-%E6%8E%A8%E8%AB%96%E3%81%AE%E8%A6%81%E7%B4%84.pdf?web=1','共通UI、タッチペン、入力情報の区別、住所コピー、未提出時の終了制御。スタッフ確認の運用は要約間で記載差あり。'],
+    ['Plaud','3月18日 週次会議／2月19日 定例会議','','仮保存・仮提出、現場での見やすさ、発注書の参照、日付検索、選択式の調査項目。']
+  ];
+  return `${heading('資料・試用操作')}
+  <div class="detail-grid"><div class="stack">
+    <section class="panel"><h2>調査で確認した資料</h2><ol class="source-list">
+      ${documents.map(([appName,title,link,note])=>`<li><strong>${esc(title)}</strong> <span class="small muted">${appName}</span><p class="small muted">${note} ${link?`<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">資料を開く</a>`:''}</p></li>`).join('')}
+    </ol></section>
+    <section class="panel"><div class="panel-title"><h2>モックアップで採用した運用</h2></div>
+      <ul class="source-list"><li>時刻は打刻を引き継ぎ、押し忘れた場合は日報に後入力できます。開始・終了時刻は同一日内で確認します。</li>
+      <li>案件ごとに日報を登録し、参加スタッフの確認後に仮提出します。全件の仮提出後に一括提出します。確認欄は共用端末上の操作です。</li>
+      <li>仮提出後に日報や基本情報を変更した場合は、スタッフの確認と仮提出をやり直します。</li>
+      <li>勤務開始時のメンバーを予定スタッフとして比較します。担当パート、有料仏衣の詳細、対象メニューの処置日報は仮提出前に確認します。0分や同一スタッフの時間重複は、時刻を確認してから仮提出できます。</li>
+      <li>社外用納品書は実施内容と葬儀社への伝達事項を表示します。有料仏衣の品名・色を扱い、料金欄は省いています。人体図、処置、調査、パート、お口元は社内向けです。</li>
+      <li>履歴は施行日を基準に検索できます。後日・手直しは前回記録を参照して別案件として登録します。</li></ul></section>
+  </div><div class="stack">
+  <section class="panel"><div class="panel-title"><h2>試用操作</h2></div><ol class="source-list">
+    <li>勤務を開始し、案件から日報を開きます。</li>
+    <li>「発注どおり」か「変更あり」を選び、実績を記録します。「入力例を補完」で空欄に試用データを入れられます。</li>
+    <li>変更例は「新着案件を試す」から小川家を開き、アロマを外してエバーキープを追加すると確認できます。</li>
+    <li>日報登録後に「この案件を確認して仮提出」を押します。発注との差や納品書を確認し、スタッフ全員のチェックを終えて仮提出します。</li>
+    <li>全件を仮提出すると「一括提出して業務終了」が使えます。</li></ol>
+    <div class="cluster" style="margin-top:14px">${button('go','本日の業務へ',{value:'board',glyph:'arrow',look:'primary'})}
+    ${button('incoming','新着案件を試す',{glyph:'plus',off:state.shift==='done'||Boolean(findCase('C-03'))})}</div></section>
+  <section class="panel"><div class="panel-title"><h2>試作用データ</h2></div>
+    <p class="small muted">${storageAvailable?'入力・提出結果はこの端末のブラウザーに保存されます。':'このブラウザーの設定では、ページを閉じると入力・提出結果が消える場合があります。'} 部署・号車を変更しても、表示する案件は同じ試用データです。発注書は架空の見本です。添付の操作ではファイル名を保存します。</p>
+    <p class="small muted" style="margin:8px 0 13px">実運用では、本人確認、事務所との同期・通知、添付書類の保管、納品書の正式様式を確定する必要があります。</p>
+    ${button('reset','試用データを初期化',{look:'danger tiny',glyph:'refresh'})}
+  </section></div></div>`;
+}
+function go(screen) {
+  session.enlarged=false;
+  toastElement.hidden=true;
+  session.screen=screen;
+  session.setupEdit=false;
+  render({top:true,focus:true});
+}
+function openDetail(c, preserveBack=false) {
+  if (!preserveBack) session.back=session.screen==='history'?'history':session.screen==='review'?'review':'board';
+  session.detailReturn=null;
+  if (preserveBack&&session.screen==='detail') session.detailReturn=session.id;
+  session.id=c.id;
+  go('detail');
+}
+function openReport(c) {
+  if (!c.submitted&&state.shift!=='active') return toast('勤務を開始してください。');
+  session.reportFrom=session.screen==='detail'?'detail':session.screen==='review'?'review':'board';
+  if (session.screen!=='detail') session.back=session.reportFrom;
+  session.id=c.id;
+  session.tab='report';
+  session.bodySide='front';
+  session.pen='ペン';
+  session.openField='';
+  session.form={...blankForm(c),...structuredClone(c.draft||c.saved||{})};
+  session.form.strokes.memo ??= [];
+  session.form.change=toggle(session.form.change,'有料',session.form.paid==='あり');
+  if (!c.submitted) {
+    session.form.start ||= c.startedAt;
+    session.form.end ||= c.endedAt;
+  }
+  go('report');
+}
+function persistDraft() {
+  const c=findCase(session.id);
+  if (!c || c.submitted || !session.form) return;
+  const baseline=structuredClone({...blankForm(c),...c.saved});
+  baseline.strokes.memo ??= [];
+  baseline.change=toggle(baseline.change,'有料',baseline.paid==='あり');
+  c.draft=JSON.stringify(session.form)===JSON.stringify(baseline)?null:structuredClone(session.form);
+  save();
+  const indicator=document.querySelector('#draft-message');
+  if (indicator) indicator.textContent=c.draft?
+    (storageAvailable?'入力途中の内容をこのブラウザーに保存しました。':'入力途中の内容を表示しています。'):'開始・終了時刻は手入力でも記録できます。';
+  const status=document.querySelector('.report-status>.badge');
+  if(status) status.outerHTML=reportBadge(c);
+  const box=document.querySelector('#report-issues');
+  if(box) box.innerHTML=issueSummary(c,session.form);
+  const display=document.querySelector('#duration');
+  if(display) display.textContent=duration(session.form)||'—';
+  const feedback=document.querySelector('#clock-feedback');
+  if(feedback) feedback.innerHTML=clockFeedback(c,session.form);
+}
+function goToField(key) {
+  if (key==='delivery') {
+    session.tab='delivery';
+    render({top:true});
+    return;
+  }
+  if (session.tab!=='report') {
+    session.tab='report';
+    render();
+  }
+  const group=document.getElementById(key);
+  if (!group) return;
+  const control=group.matches('input,textarea,select')?group:group.querySelector('input,button,textarea,select');
+  group.scrollIntoView({block:group.offsetHeight>innerHeight/2?'start':'center'});
+  control?.focus({preventScroll:true});
+  group.classList.add('highlight-field');
+  setTimeout(()=>group.classList.remove('highlight-field'),2200);
+}
+function reviewCase(c) {
+  session.focusCase=c.id;
+  go('review');
+}
+function registerReport(c) {
+  const f=session.form;
+  if (state.shift!=='active'||c.submitted) return;
+  const issues=reportIssues(c,f);
+  const blocker=issues.find(item=>item.required);
+  if (blocker) {
+    goToField(blocker.key);
+    toast(blocker.text);
+    return;
+  }
+  const changed=!!c.draft||!c.saved;
+  c.saved=structuredClone(f);
+  c.draft=null;
+  c.phase='ended';
+  if(changed) { c.checks=[]; c.provisional=false; }
+  save();
+  if (isProvisional(c)) {
+    reviewCase(c);
+    return;
+  }
+  go('board');
+  const message=issues.length?`<div class="notice alert"><strong>仮提出までに入力する項目</strong>${issueButtons(c,issues)}</div>`:
+    `<p>${esc(c.saved.actual.join('・'))}　${esc(c.saved.start)}–${esc(c.saved.end)}</p>`;
+  modal(`${c.family}の日報を登録しました`,message,
+    button('close','あとで確認')+button('review-case','この案件を確認して仮提出',{id:c.id,look:'primary',glyph:'arrow'}));
+}
+function applyDecision(c,decision) {
+  const f=session.form;
+  if(c.submitted) return;
+  function apply() {
+    if (decision==='same') {
+      f.actual=[...c.order];
+      f.paid=c.orderedRobe?'あり':'なし';
+      f.robe=c.orderedRobe||'';
+      f.change=toggle(f.change,'有料',!!c.orderedRobe);
+      f.extra='';
+    }
+    f.decision=decision;
+    persistDraft();
+    render();
+  }
+  if (decision==='same' && (!orderMatches(c,f)||f.extra)) {
+    confirm('発注どおりに戻しますか？','実施メニューと有料仏衣を発注時の内容に戻し、変更メモを消します。',apply,'発注どおりに戻す');
+  } else apply();
+}
+function insertPhrase(key,value) {
+  const control=document.getElementById(key);
+  if (!control || control.disabled) return;
+  const separator=control.matches('textarea')?'\n':'・';
+  const text=control.value.trim();
+  if (!text.split(separator).includes(value)) {
+    control.value=text?text+separator+value:value;
+    control.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  control.focus({preventScroll:true});
+}
+function toast(message) {
+  clearTimeout(session.toastTimer);
+  toastElement.textContent=message;
+  toastElement.hidden=false;
+  session.toastTimer=setTimeout(()=>toastElement.hidden=true,3900);
+}
+function modal(title,body,buttons,handler=null) {
+  session.confirm=handler;
+  dialog.innerHTML=`<div class="dialog-content"><div class="dialog-head"><h2 id="dialog-title">${esc(title)}</h2>
+    ${button('close','閉じる',{glyph:'close',look:'quiet tiny',iconOnly:true})}</div>${body}
+    <div class="dialog-actions">${buttons}</div></div>`;
+  dialog.showModal();
+}
+function confirm(title,message,handler,label='はい',danger=false) {
+  modal(title,`<p>${esc(message)}</p>`,button('close','キャンセル')+
+    button('confirm',label,{look:danger?'danger':'primary'}),handler);
+}
+function setCaseStatus(c,action) {
+  const options = {
+    start:{allowed:['planned','waiting'],question:c.phase==='waiting'?'業務を再開しますか？':'業務を開始しますか？',next:'running'},
+    wait:{allowed:['running'],question:'業務を待機に切り替えますか？',next:'waiting'},
+    end:{allowed:['running','waiting'],question:'この案件の業務を終了しますか？',next:'ended'}
+  };
+  const step=options[action];
+  if (state.shift!=='active'||!step.allowed.includes(c.phase)) return;
+  confirm(step.question,`${c.family} · ${c.place}`,()=>{
+    const time=now();
+    c.events.push({type:action==='start'&&c.phase==='waiting'?'resume':action,time});
+    c.phase=step.next;
+    if (action==='start') c.startedAt ||= time;
+    if (action==='end') c.endedAt=time;
+    if (c.draft) {
+      c.draft.start ||= c.startedAt;
+      c.draft.end ||= c.endedAt;
+    }
+    save();
+    render();
+    toast(`${time}　${action==='wait'?'待機を記録しました。':action==='end'?'終了を記録しました。':'開始操作を記録しました。'}`);
+  });
+}
+function showMap(c) {
+  const area=c.mapArea||'福岡県筑紫野市';
+  const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(area);
+  modal('地図・住所',`<p><strong>${esc(c.place)}</strong></p>${input('map-address','施行場所の住所',c.address,{attr:'readonly'})}
+    <p class="small muted" style="margin-top:9px">移動時間の見本　${c.travel}分。地図には試用先の市を表示します。</p>`,
+    button('copy-address','住所をコピー',{glyph:'copy'})+
+    `<a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${icon('pin')} Google マップを開く</a>`);
+}
+async function copyAddress() {
+  const field=document.querySelector('#map-address');
+  try {
+    await navigator.clipboard.writeText(field.value);
+    toast('住所をコピーしました。');
+  } catch {
+    field.focus();
+    field.select();
+    try {
+      if(document.execCommand('copy')) return toast('住所をコピーしました。');
+    } catch {}
+    toast('住所を選択しました。ブラウザーのコピー操作が使えます。');
+  }
+}
+function editCase(c) {
+  if (c.submitted) return;
+  const controls=[
+    ['family','ご葬家',c.family],['funeral','葬儀社',c.funeral],['contact','担当者（敬称なし）',c.contact],['area','管轄',c.area],
+    ['place','施行場所',c.place],['address','住所',c.address],['time','指定時刻',c.time,'time'],
+    ['until','指定終了時刻',c.until,'time'],['move','移動',c.move,'time'],['wake','通夜',c.wake,'time'],
+    ['funeralTime','葬儀',c.funeralTime,'time'],['religion','宗派',c.religion],['sex','性別',c.sex],['age','年齢',c.age]
+  ];
+  const fields=controls.map(([key,name,val,type])=>input('edit-'+key,name,val,{type,attr:`name="${key}"${['time','family','place','funeral'].includes(key)?' required':''}`}));
+  modal('基本情報を編集',`<form id="case-edit" data-id="${c.id}" class="fields">${fields.join('')}
+    ${select('edit-type','指定時刻の種類',['確定','前後'],c.timeType,'name="timeType"')}
+    ${input('edit-robe','発注時の有料仏衣（品名・色）',c.orderedRobe,{attr:'name="orderedRobe"',placeholder:'なしの場合は空欄'})}
+    <div class="field span"><span class="field-label">発注メニュー</span><div class="people">
+      ${menus.map(menu=>`<label class="check-chip"><input type="checkbox" data-order-menu value="${esc(menu)}" ${c.order.includes(menu)?'checked':''}>${esc(menu)}</label>`).join('')}</div></div>
+    <div class="field span"><span class="field-label">予定スタッフ</span><div class="people">
+      ${Object.keys(crews).map(id=>staffChip(id,staffPlan(c).includes(id),'plan')).join('')}</div></div>
+    <p id="edit-alert" class="notice alert span" role="alert" hidden></p>
+    <div class="field span"><label for="edit-notes">特記事項</label><textarea id="edit-notes" name="notes">${esc(c.notes)}</textarea></div>
+    <div class="field span"><label for="edit-file">発注書（ファイル名の見本）</label>
+    <input type="file" id="edit-file" accept="image/*,application/pdf">${c.attachment?`<small>${esc(c.attachment)}</small>`:''}</div></form>`,
+    button('close','戻る')+'<button class="btn primary" type="submit" form="case-edit">保存</button>');
+}
+function updateCase(form) {
+  const c=findCase(form.dataset.id);
+  if (!c || c.submitted) return;
+  const fields=Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,value.trim()]));
+  const warn=message=>{
+    const alert=form.querySelector('#edit-alert');
+    alert.hidden=false;
+    alert.textContent=message;
+    alert.scrollIntoView({block:'center'});
+  };
+  if (!fields.family||!fields.funeral||!fields.place) return warn('ご葬家・葬儀社・施行場所を入力してください。');
+  const order=[...form.querySelectorAll('[data-order-menu]:checked')].map(input=>input.value);
+  const plannedStaff=[...form.querySelectorAll('[data-plan-staff]:checked')].map(input=>input.dataset.planStaff);
+  if (!order.length||!plannedStaff.length) return warn('発注メニューと予定スタッフを選んでください。');
+  if (!sameMembers(c.order,order)) fields.order=order;
+  if (!sameMembers(staffPlan(c),plannedStaff)) fields.plannedStaff=plannedStaff;
+  if (fields.timeType==='前後') fields.until='';
+  if (fields.until&&fields.until<fields.time) return warn('指定終了時刻は指定時刻以降にしてください。');
+  const attachment=form.querySelector('#edit-file').files[0];
+  if (attachment) fields.attachment=attachment.name;
+  if (Object.entries(fields).some(([key,value])=>c[key]!==value)) {
+    Object.assign(c,fields);
+    c.checks=[];
+    c.provisional=false;
+  }
+  save();
+  dialog.close();
+  render();
+  toast('基本情報を更新しました。');
+}
+function example(c) {
+  const f=session.form;
+  const addMinutes=(time,minutes)=>{
+    const [h,m]=time.split(':').map(Number);
+    const value=Math.min(1439,h*60+m+minutes);
+    return `${String(Math.floor(value/60)).padStart(2,'0')}:${String(value%60).padStart(2,'0')}`;
+  };
+  f.start ||= f.end?c.time<=f.end?c.time:f.end:c.time;
+  f.end ||= addMinutes(f.start,45);
+  if(!f.actual.length) f.actual=[...c.order];
+  if(!f.staff.length) f.staff=[...state.staff];
+  f.decision ||= orderMatches(c,f)?'same':'changed';
+  f.staff.forEach((id,index)=>{ if (!assignedRoles(f,id).length) f.roles[id]=['ABC'[index%3]]; });
+  if (treatmentNeeded(f)) f.treatment ||= '処置内容を記入した例です。';
+  if (f.paid==='あり') f.robe ||= '花柄・パープル';
+  f.external ||= 'ご希望のお着物でお支度しました。';
+  f.cosmetics ||= '自然な仕上がり';
+  f.internal ||= 'ご家族へ仕上がりをご確認いただきました。';
+  f.present ||= 'はい';
+  persistDraft();
+  render();
+  toast('空欄に入力例を補完しました。');
+}
+function submitProvisional(c) {
+  if (state.shift!=='active'||!canSubmitCase(c)||isProvisional(c)) return;
+  const f=c.saved;
+  const warnings=timeWarnings(c,f);
+  const details=warnings.length?`<div class="notice precaution">${warnings.map(esc).join('<br>')}${button('fix','時刻を見直す',{id:c.id,value:'start',look:'issue-link',glyph:'arrow'})}</div>`:'';
+  modal(`${c.family}を仮提出しますか？`,
+    `<p>実績 ${esc(f.start)}–${esc(f.end)}（${duration(f)}）　${f.staff.length}名確認済み</p>
+    ${details}${comparisonTable(c,f)}
+    <details class="delivery-check"><summary>社外用納品書のプレビュー</summary>${deliveryDocument(c,f)}</details>`,
+    button('close','戻る')+button('confirm',warnings.length?'時刻を確認して仮提出':'仮提出',{look:'primary'}),()=>{
+      if (!canSubmitCase(c)) return;
+      c.provisional=true;
+      save();
+      if (state.cases.every(isProvisional)) {
+        go('review');
+        document.querySelector('[data-action="submit-day"]')?.scrollIntoView({block:'center'});
+        toast('全件を仮提出しました。一括提出できます。');
+      } else {
+        go('board');
+        toast(`${c.family}を仮提出しました。`);
+      }
+    });
+}
+function submitAll() {
+  if (state.shift!=='active'||!state.cases.length||!state.cases.every(isProvisional)) return;
+  const list=ordered().map(c=>`<li>${esc(c.family)}　${esc(c.saved.start)}–${esc(c.saved.end)}　${esc(c.saved.actual.join('・'))}</li>`);
+  modal('本日の業務を終了しますか？',`<p>仮提出済みの${list.length}件を一括提出します。</p><ul class="source-list">${list.join('')}</ul>`,
+    button('close','戻る')+button('confirm','一括提出する',{look:'primary'}),()=>{
+      if (!state.cases.every(isProvisional)) return;
+      for (const c of state.cases) c.submitted=true;
+      state.shift='done';
+      save();
+      go('done');
+    });
+}
+function followup(prior) {
+  if (state.shift!=='active'||!prior?.submitted) return;
+  const existing=state.cases.find(c=>c.followup&&c.priorId===prior.id);
+  if (existing) return openReport(existing);
+  modal('後日・手直しを登録',`<p>${esc(prior.family)} · 前回施行日 ${dateString(prior.date)}</p>
+    <form id="followup-form" data-id="${prior.id}" class="fields">
+      ${input('followup-time','本日の指定時刻','15:30',{type:'time',attr:'required'})}
+      ${select('followup-menu','予定する内容',menus,'ご納棺')}
+    </form>`,button('close','戻る')+'<button class="btn primary" type="submit" form="followup-form">日報入力へ</button>');
+}
+function createFollowup(form) {
+  const prior=findCase(form.dataset.id);
+  if (state.shift!=='active'||!prior?.submitted) return;
+  const {family,funeral,contact,place,address,mapArea,area,sex,age,religion}=prior;
+  const c=caseData(`F-${prior.id}`,{family,funeral,contact,place,address,mapArea,area,sex,age,religion,
+    time:form.querySelector('#followup-time').value, order:[form.querySelector('#followup-menu').value],
+    travel:30,priorId:prior.id,followup:true,plannedStaff:[...state.staff]});
+  state.cases.push(c);
+  save();
+  dialog.close();
+  go('board');
+  openReport(c);
+  toast('前回の記録から後日案件を作成しました。');
+}
+function printDelivery(c) {
+  const f=c.saved;
+  if (!c.submitted && (needsRegistration(c)||reportIssues(c,f).length)) {
+    modal('納品書の内容を確認してください','<p>日報を登録し、未入力の項目を補完すると、登録済みの内容で印刷できます。</p>',
+      button('close','戻る')+button('fix','日報を確認',{id:c.id,value:reportIssues(c,c.draft||f)[0]?.key||'choice',look:'primary'}));
+    return;
+  }
+  if (!f) return;
+  if (!deliveryMatches(c,f)) return toast('納品書の内容と施行実績を確認してください。');
+  printElement.innerHTML=deliveryDocument(c,f);
+  printElement.classList.add('print-target');
+  window.print();
+}
+window.addEventListener('afterprint',()=>{
+  printElement.classList.remove('print-target');
+  printElement.textContent='';
+});
+function addIncoming() {
+  if (state.shift==='done'||findCase('C-03')) return;
+  state.cases.push(caseData('C-03',{family:'小川家',funeral:'ひかり葬祭',contact:'高橋',
+    place:'筑紫野ひかり会館',address:'福岡県筑紫野市 ひかり町 2-4（架空）',time:'10:30',
+    until:'11:10',travel:15,order:['湯灌','アロマ'],plannedStaff:state.shift==='active'?[...state.staff]:[],notes:'早い指定時刻で届いた予約の見本です。'}));
+  save();
+  go('board');
+  toast('10:30の新着案件を追加しました。');
+}
+const actions = {
+  go:(_,value)=>{session.focusCase='';go(value);},
+  'review-case':c=>{
+    if (dialog.open) dialog.close();
+    reviewCase(c);
+  },
+  'show-case':c=>{
+    const card=document.getElementById('case-'+c.id);
+    card?.scrollIntoView({block:'center'});
+    card?.focus({preventScroll:true});
+  },
+  fix:(c,key)=>{
+    if (dialog.open) dialog.close();
+    if(session.screen==='report'){session.tab='report';render();}
+    else openReport(c);
+    goToField(key);
+  },
+  jump:(_,key)=>goToField(key),
+  decision:(_,decision)=>applyDecision(findCase(session.id),decision),
+  phrase:(_,value,control)=>insertPhrase(control.dataset.id,value),
+  'expand-pad':()=>{
+    session.enlarged=!session.enlarged;
+    render();
+    app.querySelector('[data-action="expand-pad"]')?.focus({preventScroll:true});
+  },
+  back:()=>{
+    if(session.screen==='report') return go(session.reportFrom||'board');
+    if(session.detailReturn){
+      session.id=session.detailReturn;
+      session.detailReturn=null;
+      return go('detail');
+    }
+    go(session.back);
+  },
+  detail:(c,value)=>openDetail(c,value==='keep-back'),
+  report:c=>openReport(c),
+  map:c=>showMap(c),
+  'edit-case':c=>editCase(c),
+  order:c=>modal('発注書',orderSheet(c),button('close','閉じる')),
+  start:c=>setCaseStatus(c,'start'),
+  wait:c=>setCaseStatus(c,'wait'),
+  end:c=>setCaseStatus(c,'end'),
+  'edit-setup':()=>{session.setupEdit=true;render();},
+  'cancel-setup':()=>{session.setupEdit=false;render();},
+  refresh:()=>{
+    const c=findCase(session.id);
+    const active=session.screen==='report'&&!c?.submitted;
+    if(active) persistDraft();
+    state=restore();
+    render();
+    toast('このブラウザーの試用データを更新しました。');
+  },
+  tab:(_,value)=>{session.tab=value;render();document.getElementById('tab-'+value)?.focus();},
+  'save-draft':()=>{persistDraft();toast(storageAvailable?'下書きを保存しました。':'このブラウザーでは保存できませんでした。');},
+  register:c=>registerReport(c),
+  example:c=>example(c||findCase(session.id)),
+  'body-side':(_,value)=>{session.bodySide=value;render();},
+  pen:(_,value)=>{session.pen=value;render();},
+  undo:()=>{
+    if(session.form.strokes[session.bodySide].length){session.form.strokes[session.bodySide].pop();persistDraft();render();}
+  },
+  'clear-pad':()=>{
+    if(!session.form.strokes[session.bodySide].length) return;
+    confirm('この面の書き込みを消しますか？','選んでいる面の書き込みをすべて削除します。',()=>{
+      session.form.strokes[session.bodySide]=[];
+      persistDraft();
+      render();
+    },'消す',true);
+  },
+  provisional:c=>submitProvisional(c),
+  'submit-day':()=>submitAll(),
+  followup:c=>followup(c),
+  print:c=>printDelivery(c),
+  'copy-address':()=>copyAddress(),
+  close:()=>dialog.close(),
+  confirm:()=>{
+    const handler=session.confirm;
+    dialog.close();
+    handler?.();
+  },
+  incoming:()=>addIncoming(),
+  reset:()=>confirm('試用データを初期化しますか？','このブラウザーに記録したデモ用の日報と提出結果を初期状態に戻します。',()=>{
+    state=initialState();
+    session.query='';
+    session.date='';
+    save();
+    go('board');
+    toast('試用データを初期化しました。');
+  },'初期化する',true)
+};
+document.addEventListener('click',event=>{
+  const control=event.target.closest('[data-action]');
+  if (!control||control.disabled) return;
+  const {action,id,value}=control.dataset;
+  actions[action]?.(findCase(id),value,control);
+});
+document.addEventListener('submit',event=>{
+  const form=event.target;
+  if (form.id==='shift-form') {
+    event.preventDefault();
+    const staff=[...form.querySelectorAll('[data-setup-staff]:checked')].map(el=>el.dataset.setupStaff);
+    if (!staff.length) return toast('施行スタッフを1人以上選んでください。');
+    const data=new FormData(form);
+    const first=state.shift==='ready';
+    state.branch=data.get('branch');
+    state.car=data.get('car');
+    state.staff=staff;
+    if (first) state.cases.filter(c=>!c.plannedStaff.length).forEach(c=>{c.plannedStaff=[...staff];});
+    state.shift='active';
+    save();
+    go('board');
+    toast(first?'勤務を開始しました。':'勤務設定を更新しました。');
+  } else if (form.id==='history-search') {
+    event.preventDefault();
+    session.query=form.querySelector('#search-key').value;
+    session.date=form.querySelector('#search-date').value;
+    document.querySelector('#history-results').innerHTML=historyResults();
+  } else if (form.id==='case-edit') {
+    event.preventDefault();
+    updateCase(form);
+  } else if (form.id==='followup-form') {
+    event.preventDefault();
+    createFollowup(form);
+  }
+});
+document.addEventListener('input',event=>{
+  const t=event.target;
+  const key=t.dataset.field;
+  if(!key||session.screen!=='report'||t.disabled) return;
+  const f=session.form;
+  f[key]=t.value;
+  if (key==='paid') f.change=toggle(f.change,'有料',f.paid==='あり');
+  if (['paid','robe'].includes(key)&&!orderMatches(findCase(session.id),f)) {
+    f.decision='changed';
+    app.querySelectorAll('[data-action="decision"]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.value===f.decision));
+  }
+  persistDraft();
+  if (key==='external') document.querySelector('#delivery-preview').innerHTML=deliveryPreview(findCase(session.id),session.form);
+});
+function toggle(values,value,checked) {
+  return checked?[...new Set([...values,value])]:values.filter(item=>item!==value);
+}
+document.addEventListener('change',event=>{
+  const t=event.target;
+  const {reviewCase,reportStaff,roleId,array,field}=t.dataset;
+  if (reviewCase) {
+    const c=findCase(reviewCase);
+    if (state.shift!=='active'||needsRegistration(c)||isProvisional(c)||reportIssues(c,c.saved).length||!c.saved.staff.includes(t.value)) return;
+    c.checks=toggle(c.checks,t.value,t.checked);
+    save();
+    render();
+    [...document.querySelectorAll('[data-review-case]')].find(input=>input.dataset.reviewCase===reviewCase&&input.value===t.value)?.focus({preventScroll:true});
+    return;
+  }
+  if (session.screen!=='report'||t.disabled) return;
+  const f=session.form;
+  if (array) f[array]=toggle(f[array],t.value,t.checked);
+  if (array==='change' && t.value==='有料') {
+    f.paid=t.checked?'あり':'なし';
+    if (!orderMatches(findCase(session.id),f)) f.decision='changed';
+  }
+  if (roleId) f.roles[roleId]=toggle(assignedRoles(f,roleId),t.value,t.checked);
+  if (reportStaff) {
+    f.staff=toggle(f.staff,reportStaff,t.checked);
+    if (!t.checked) delete f.roles[reportStaff];
+  }
+  if (array||roleId||reportStaff) persistDraft();
+  if (array==='actual'||reportStaff||field==='paid'||(array==='change'&&t.value==='有料')) {
+    render();
+    if (reportStaff) document.querySelector(`[data-report-staff="${reportStaff}"]`)?.focus({preventScroll:true});
+    if (array) [...document.querySelectorAll('[data-array]')].find(el=>el.dataset.array===array&&el.value===t.value)?.focus({preventScroll:true});
+  }
+});
+document.addEventListener('toggle',event=>{
+  if(event.target.matches('details[data-open]')) session.openField=event.target.open?event.target.dataset.open:'';
+},true);
+document.addEventListener('keydown',event=>{
+  if (event.key==='Escape' && session.enlarged && !dialog.open) {
+    event.preventDefault();
+    actions['expand-pad']();
+    return;
+  }
+  if(!event.target.matches('[role="tab"]')||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+  const tabs=[...event.target.parentElement.querySelectorAll('[role="tab"]')];
+  const step=event.key==='ArrowLeft'?-1:1;
+  const index=event.key==='Home'?0:event.key==='End'?tabs.length-1:(tabs.indexOf(event.target)+step+tabs.length)%tabs.length;
+  event.preventDefault();
+  actions.tab(null,tabs[index].dataset.value);
+});
+function initializeCanvas() {
+  const canvas=document.querySelector('#body-pad');
+  if (!canvas) return;
+  const context=canvas.getContext('2d');
+  const body=new Path2D('M107 68 Q109 77 99 81 L81 87 Q66 94 64 111 L53 151 L43 178 Q40 185 45 191 Q51 195 56 186 L68 165 L81 136 L87 119 L85 145 Q80 167 86 190 L92 220 L93 258 Q91 267 87 270 Q85 276 91 277 L107 277 Q113 277 112 268 L111 242 L116 208 L120 185 L124 208 L129 242 L128 268 Q127 277 133 277 L149 277 Q155 276 153 270 Q149 267 147 258 L148 220 L154 190 Q160 167 155 145 L153 119 L159 136 L172 165 L184 186 Q189 195 195 191 Q200 185 197 178 L187 151 L176 111 Q174 94 159 87 L141 81 Q131 77 133 68');
+  const rear=session.bodySide==='rear';
+  const memo=session.bodySide==='memo';
+  const ink=document.createElement('canvas');
+  const layer=ink.getContext('2d');
+  const strokes=session.form.strokes[session.bodySide];
+  let stroke=null;
+  let pointer=null;
+  let view;
+  function draw() {
+    const width=canvas.clientWidth;
+    const height=canvas.clientHeight;
+    if(!width||!height) return;
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.round(width*dpr);
+    canvas.height=Math.round(height*dpr);
+    const logicalWidth=memo?300:240;
+    const logicalHeight=memo?200:300;
+    const scale=Math.min(width/logicalWidth,height/logicalHeight);
+    const x=(width-logicalWidth*scale)/2;
+    const y=(height-logicalHeight*scale)/2;
+    view={x,y,scale,logicalWidth,logicalHeight};
+    context.setTransform(dpr*scale,0,0,dpr*scale,dpr*x,dpr*y);
+if (!memo) {
+      context.lineWidth=1.4;
+      context.lineJoin='round';
+      context.strokeStyle='#78938a';
+      context.fillStyle='#edf4ef';
+      context.fill(body);
+      context.stroke(body);
+      context.beginPath();
+      context.ellipse(120,49,19,25,0,0,Math.PI*2);
+      context.fill();
+      context.stroke();
+      const guide=new Path2D(rear?'M120 78 Q116 102 120 134 L120 158 M83 102 Q103 103 109 118 M157 102 Q137 103 131 118 M88 167 Q103 176 120 172 Q137 176 152 167':
+        'M108 48h4m16 0h4m-16 14h8 M98 89q22 12 44 0 M88 119q16 8 29 0m6 0q16 8 29 0 M120 131v6 M95 159q10 0 25 16q15-16 25-16');
+      context.strokeStyle='#9eb4ab';
+      context.stroke(guide);
+    }
+    ink.width=canvas.width;
+    ink.height=canvas.height;
+    layer.setTransform(dpr*scale,0,0,dpr*scale,dpr*x,dpr*y);
+    layer.lineJoin='round';
+    for (const item of [...strokes,...(stroke?[stroke]:[])]) {
+      layer.globalCompositeOperation=item.eraser?'destination-out':'source-over';
+      layer.strokeStyle='#a13935';
+      layer.fillStyle='#a13935';
+      layer.lineWidth=item.eraser?16:2.8;
+      layer.lineCap='round';
+      const [[startX,startY],...points]=item.points;
+      if(item.symbol) {
+        layer.font='700 18px system-ui';
+        layer.textAlign='center';
+        layer.textBaseline='middle';
+        layer.fillText(item.symbol,startX,startY);
+      } else if(!points.length) {
+        layer.beginPath();
+        layer.arc(startX,startY,item.eraser?8:1.7,0,Math.PI*2);
+        layer.fill();
+      } else {
+        layer.beginPath();
+        layer.moveTo(startX,startY);
+        points.forEach(([px,py])=>layer.lineTo(px,py));
+        layer.stroke();
+      }
+    }
+
+    context.resetTransform();
+    context.drawImage(ink,0,0);
+  }
+  const point=event=>{
+    const rect=canvas.getBoundingClientRect();
+    const x=(event.clientX-rect.left-view.x)/view.scale;
+    const y=(event.clientY-rect.top-view.y)/view.scale;
+    if(x<0||x>view.logicalWidth||y<0||y>view.logicalHeight) return null;
+    return [Math.round(x),Math.round(y)];
+  };
+  draw();
+  if (initializeCanvas.observer) initializeCanvas.observer.disconnect();
+  initializeCanvas.observer=new ResizeObserver(draw);
+  initializeCanvas.observer.observe(canvas);
+  if(findCase(session.id).submitted) return;
+  canvas.addEventListener('pointerdown',event=>{
+    if(pointer!==null||event.button!==0||!view) return;
+    const start=point(event);
+    if (!start) return;
+    canvas.setPointerCapture(event.pointerId);
+    pointer=event.pointerId;
+    const eraser=session.pen==='消しゴム';
+    stroke={symbol:eraser||session.pen==='ペン'?'':session.pen[0],points:[start],eraser};
+    draw();
+  });
+  canvas.addEventListener('pointermove',event=>{
+    if(pointer!==event.pointerId||!stroke||stroke.symbol) return;
+    const next=point(event);
+    if (!next) return;
+    const last=stroke.points.at(-1);
+    if(Math.abs(last[0]-next[0])+Math.abs(last[1]-next[1])<3) return;
+    stroke.points.push(next);
+    draw();
+  });
+  canvas.addEventListener('pointerup',event=>{
+    if(pointer!==event.pointerId||!stroke) return;
+    strokes.push(stroke);
+    stroke=null;
+    pointer=null;
+    persistDraft();
+    draw();
+  });
+  canvas.addEventListener('pointercancel',event=>{
+    if(pointer!==event.pointerId) return;
+    stroke=null;
+    pointer=null;
+    draw();
+  });
+}
+state=restore();
+render();
+</script>
+</body>
+</html>
